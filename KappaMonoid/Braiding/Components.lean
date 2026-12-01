@@ -1,6 +1,8 @@
 /-
-**Remark 3.9**: the common coarsening of two small partitions *is* the partition into the
-connected components of the graph they generate.
+**Common coarsenings of small partitions**, after a remark of an earlier version of the paper (the
+current one omits it): the common coarsening of two small partitions *is* the partition into the
+connected components of the graph they generate.  It is how transitivity of braiding is easy for
+uncountable `λ` (`IsBraided.trans_of_ne_aleph0`).
 -/
 import KappaMonoid.Braiding.TransUncountable
 
@@ -10,21 +12,21 @@ open Cardinal Function Set
 
 namespace KappaMonoid
 
-/-! ## Remark 3.9: the components of a pair of partitions
+/-! ## The components of a pair of partitions
 
 `exists_common_coarsening` (Braiding/TransUncountable.lean) records only that a common coarsening
-into pieces of size `< λ` *exists*.  The remark says more: consider the graph on the index set
-joining `i` and `j` when `{i, j}` lies in a piece of `J` or of `J'`; the sets of the common
-coarsening are the connected components of that graph.  This file states that version.
+into pieces of size `< λ` *exists*.  The remark of the earlier version says more: consider the graph
+on the index set joining `i` and `j` when `{i, j}` lies in a piece of `J` or of `J'`; the sets of
+the common coarsening are the connected components of that graph.  This file states that version.
 
 * `mem_ccomp_iff_reflTransGen`: `ccomp J J' i`, the closure of `{i}` under countably many
-  neighbourhood steps, is the connected component of `i` in the paper's graph.
+  neighbourhood steps, is the connected component of `i` in that graph.
 * `ccomp_subset_of_coarsening`: every partition coarsening both `J` and `J'` coarsens the
   components, so they form the *finest* common coarsening — which is what "the common coarsening"
   of the remark refers to.
-* `remark_3_9`: for regular uncountable `λ` the components form a partition of the index set into
-  pieces of size `< λ`, indexed by `ι × ℕ` as the braiding machinery expects; its nonempty pieces
-  are exactly the components.
+* `exists_ccomp_common_coarsening`: for regular uncountable `λ` the components form a partition
+  of the index set into pieces of size `< λ`, indexed by `ι × ℕ` as the braiding machinery expects;
+  its nonempty pieces are exactly the components.
 
 The indexing is the one of `exists_common_regrouping`: the component with canonical
 representative `a` (`crep`) sits at slot `(a, 0)`, and every other slot is empty. -/
@@ -33,13 +35,13 @@ section Components
 
 variable {ι : Type u} (J J' : ι × ℕ → Set ι)
 
-/-- The edge relation of the graph of Remark 3.9: `i` and `j` lie in a common piece of `J` or of
+/-- The edge relation of the graph of the remark: `i` and `j` lie in a common piece of `J` or of
 `J'`. -/
 def PartAdj (i j : ι) : Prop :=
   (∃ p, i ∈ J p ∧ j ∈ J p) ∨ (∃ p, i ∈ J' p ∧ j ∈ J' p)
 
-/-- **Remark 3.9**: `ccomp J J' i` is the connected component of `i` in the graph joining two
-indices that lie in a common piece of `J` or of `J'`. -/
+/-- **Common coarsenings**: `ccomp J J' i` is the connected component of `i` in the graph joining
+two indices that lie in a common piece of `J` or of `J'`. -/
 theorem mem_ccomp_iff_reflTransGen {i j : ι} :
     j ∈ ccomp J J' i ↔ Relation.ReflTransGen (PartAdj J J') i j := by
   constructor
@@ -121,7 +123,7 @@ theorem ccompPart_eq_ccomp {μ : ι × ℕ} {i : ι} (hi : i ∈ ccompPart J J' 
 theorem ccompPart_crep (i : ι) : ccompPart J J' (crep J J' i, 0) = ccomp J J' i := by
   rw [ccompPart_zero, setOf_crep_eq]
 
-/-- **Remark 3.9**, with the components made explicit: for a regular *uncountable* `λ`, two
+/-- **Common coarsenings**, with the components made explicit: for a regular *uncountable* `λ`, two
 partitions `J`, `J'` of `ι` into pieces of cardinality `< λ` have a common coarsening `P` which is
 again a partition into pieces of cardinality `< λ`, and the sets of `P` are *the connected
 components* of the graph joining two indices lying in a common piece of `J` or of `J'`
@@ -134,7 +136,7 @@ than `λ` pieces of size `< λ`, so regularity of the uncountable `λ` keeps it 
 (`mk_ccomp_lt`).
 
 This strengthens `exists_common_coarsening`, which only asserts that some such `P` exists. -/
-theorem remark_3_9 {lam : Cardinal.{u}} (hreg : lam.IsRegular) (hlam0 : ℵ₀ < lam)
+theorem exists_ccomp_common_coarsening {lam : Cardinal.{u}} (hreg : lam.IsRegular) (hlam0 : ℵ₀ < lam)
     (hJdisj : ∀ p q, p ≠ q → Disjoint (J p) (J q))
     (hJ'disj : ∀ p q, p ≠ q → Disjoint (J' p) (J' q))
     (hJcov : (⋃ p, J p) = Set.univ) (hJ'cov : (⋃ p, J' p) = Set.univ)

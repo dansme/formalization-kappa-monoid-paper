@@ -1,12 +1,13 @@
 /-
-Section 2.3 of
+Free modules, after a subsection of an earlier version of
 
   Zahra Nazemian and Daniel Smertnig,
-  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*,
+  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*
 
-preparation for Proposition 2.16: the class of `R^{(s)}` in `V^κ(𝓕^κ)` depends only on `#s`,
-and — for a nontrivial ring — determines `#s` when that is infinite.  The latter is invariance
-of infinite rank once more, and is what makes `[R]` a *faithful* order-unit.
+(the current version omits it); preparation for `freeClass_realises_of_isFaithful`: the class of
+`R^{(s)}` in `V^κ(𝓕^κ)` depends only on `#s`, and — for a nontrivial ring — determines `#s` when
+that is infinite.  The latter is invariance of infinite rank once more, and is what makes `[R]` a
+*faithful* order-unit.
 -/
 import KappaMonoid.Modules.Rings.FreeModules
 import KappaMonoid.Modules.Rings.ProjOrderUnit

@@ -17,9 +17,9 @@ namespace KappaChallenge
 
 attribute [-instance] KMonoid.instAdd KMonoid.instSMul LMonoid.instAdd KMonoid.toZero LMonoid.toZero
 
-/-! ## Theorem 3.12 -/
+/-! ## Theorem 3.11 -/
 
-theorem theorem_3_12_bridge {κ : Cardinal.{u}} {ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
+theorem theorem_3_11_bridge {κ : Cardinal.{u}} {ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
     [NoMaxOrder ι] [SuccOrder ι] (hι : #ι = κ) {lam : Cardinal.{u}} (hlk : lam ≤ Order.succ κ)
     (X : Type v)
     (CX : LMonoid lam X)
@@ -35,7 +35,7 @@ theorem theorem_3_12_bridge {κ : Cardinal.{u}} {ι : Type u} [LinearOrder ι] [
     rw [LMonoid.toLib_add] at h
     exact hred a b h
   obtain ⟨Hh, LH, f, hinj, hbr, hU⟩ :=
-    KappaMonoid.theorem_3_12.{u, v, t} CX.isRegular hlk X hcon
+    KappaMonoid.theorem_3_11.{u, v, t} CX.isRegular hlk X hcon
   have hc := KMonoid.compat_ofLib LH
   refine ⟨Hh, KMonoid.ofLib LH, f, hinj, ⟨hbr.isLHom.1, fun ι x hι => ?_⟩,
     isBraidedOver_of_lib hc hlk ι hι hbr, isUniversalOver_of_lib hc hlk hU⟩

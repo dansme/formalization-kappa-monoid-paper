@@ -430,14 +430,15 @@ theorem mk_regroup_lt (hreg : lam.IsRegular) {P : ι × ℕ → Set ι} {G : ι 
   rw [heq]
   exact (Cardinal.card_iUnion_lt_iff_forall_of_isRegular hreg hG).mpr fun p => hPsm _
 
-/-- **Remark 3.9**: for a regular *uncountable* `λ`, two partitions of `ι` into pieces of
-cardinality `< λ` admit a **common coarsening** which is again a partition into pieces of
-cardinality `< λ`.
+/-- **Common coarsenings** (a remark of an earlier version of the paper): for a regular
+*uncountable* `λ`, two partitions of `ι` into pieces of cardinality `< λ` admit a **common
+coarsening** which is again a partition into pieces of cardinality `< λ`.
 
-This is the observation the remark makes.  Consider the graph on `ι` joining two indices when they
-lie in a common piece of either partition; its connected components are `ccomp J J'`, they are the
-pieces of the common coarsening, and regularity of the uncountable `λ` keeps them small
-(`mk_ccomp_lt`), each being built in countably many steps out of pieces of size `< λ`.
+This is the observation the remark made: it is why transitivity is easy above `ℵ₀`.  Consider the
+graph on `ι` joining two indices when they lie in a common piece of either partition; its connected
+components are `ccomp J J'`, they are the pieces of the common coarsening, and regularity of the
+uncountable `λ` keeps them small (`mk_ccomp_lt`), each being built in countably many steps out of
+pieces of size `< λ`.
 
 It is what makes transitivity easy for `λ > ℵ₀` (`IsBraided.trans_of_ne_aleph0`): by Lemma 3.4(4)
 (`isBraided_iff_of_ne_aleph0`) both braidings are given by partitions with equal partial sums, and

@@ -17,8 +17,10 @@ of the ring itself (`iso_unit`, `[R] = u`, which is what Bergman's construction 
 `Nontrivial R` comes out of the same injectivity: over a trivial ring every module is trivial, so
 `P 1 ≅ P 0`, forcing `1 = 0` in `C_{m,n}` — false for `m ≥ 1`.
 
-The trade is deliberate and worth stating plainly: §2.3 rests on Bergman–Dicks rather than on
-Leavitt's much more elementary theorem, because Bergman–Dicks is needed for §§4–5 anyway.  Leavitt's own proof is a seven-page minimal-counterexample
+The trade is deliberate and worth stating plainly: the realisation of cyclic `κ`-monoids by free
+modules (`freeClass_realises_of_isFaithful`, from an earlier version of the paper) rests on
+Bergman–Dicks rather than on Leavitt's much more elementary theorem, because Bergman–Dicks is
+needed for §§4–5 anyway.  Leavitt's own proof is a seven-page minimal-counterexample
 argument on leading terms, and it covers only type `(1,k)` — his type `(n,1)` rings are in the
 earlier [Leavitt56; Leavitt57], and even the normal form his argument computes with is quoted from
 there.

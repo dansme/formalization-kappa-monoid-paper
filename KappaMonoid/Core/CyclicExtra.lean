@@ -1,15 +1,17 @@
 /-
-Two complements to `Core/Cyclic.lean` (§2.2.1 of
+Two complements to `Core/Cyclic.lean`, from an earlier version of
 
   Zahra Nazemian and Daniel Smertnig,
-  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*):
+  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*
 
-* the remark before Lemma 2.15 that *the generator of a cyclic `κ`-monoid is always an
-  order-unit*, `KMonoid.isOrderUnit_of_kGenerates`;
-* the `κ`-sum half of Lemma 2.15.  The target `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` is given the obvious
-  `κ`-sum `KMonoid.splitSum` — a family whose total size is finite is summed in `C₀`, any other
-  family sums to its total size — and the bijection `equivFinitePartSumCard` of `Core/Cyclic.lean`
-  is shown to be an isomorphism of `κ`-monoids, `KMonoid.lemma_2_15_kIso`.
+(the current version omits both):
+
+* the remark that *the generator of a cyclic `κ`-monoid is always an order-unit*,
+  `KMonoid.isOrderUnit_of_kGenerates`;
+* the `κ`-sum half of `cyclic_decomp_of_isFaithful`.  The target `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` is
+  given the obvious `κ`-sum `KMonoid.splitSum` — a family whose total size is finite is summed
+  in `C₀`, any other family sums to its total size — and the bijection `equivFinitePartSumCard`
+  of `Core/Cyclic.lean` is shown to be an isomorphism of `κ`-monoids, `KMonoid.cyclic_kIso_split`.
 -/
 import KappaMonoid.Core.Cyclic
 import KappaMonoid.ForMathlib.CardinalSum
@@ -27,22 +29,23 @@ variable {κ : Cardinal.{u}} {H : Type v} [KMonoid κ H]
 
 /-! ## The generator of a cyclic `κ`-monoid is an order-unit -/
 
-/-- **§2.2.1, before Lemma 2.15**: *"The generator of a cyclic `κ`-monoid is always an
-order-unit."*
+/-- **The generator of a cyclic `κ`-monoid is an order-unit** (a remark of an earlier version of
+the paper).
 
-Paper proof: every element is `α u` with `α ≤ κ` (`exists_cmul_of_kGenerates`), and
+Proof: every element is `α u` with `α ≤ κ` (`exists_cmul_of_kGenerates`), and
 `α u ≼ κ u` because cardinal multiples are monotone in the cardinal (`cmul_le_cmul`). -/
 theorem isOrderUnit_of_kGenerates {u : H} (hgen : KGenerates κ ({u} : Set H)) :
     IsOrderUnit (κ := κ) u := fun x => by
   obtain ⟨α, hα, rfl⟩ := exists_cmul_of_kGenerates hgen x
   exact cmul_le_cmul hα le_rfl hα u
 
-/-! ## Lemma 2.15: the obvious `κ`-sum on `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` -/
+/-! ## The obvious `κ`-sum on `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` -/
 
 theorem zero_mem_finitePart (u : H) : (0 : H) ∈ finitePart (κ := κ) u :=
   ⟨0, by rw [cmul_congr Nat.cast_zero _ zero_le, cmul_zero_cardinal]⟩
 
-/-- The target of Lemma 2.15: `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}`, with `C₀` the finite multiples of `u`. -/
+/-- The target of `cyclic_kIso_split`: `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}`, with `C₀` the finite multiples of
+`u`. -/
 abbrev Split (κ : Cardinal.{u}) {H : Type v} [KMonoid κ H] (u : H) :=
   ↥(finitePart (κ := κ) u) ⊕ {α : Cardinal.{u} // ℵ₀ ≤ α ∧ α ≤ κ}
 
@@ -75,11 +78,11 @@ theorem sum_splitSize_le {u : H} {ι : Type u} (hι : #ι ≤ κ) (t : ι → Sp
 theorem finsum_splitLeft_mem {u : H} {ι : Type u} (t : ι → Split κ u) :
     ∑ᶠ i, splitLeft (t i) ∈ finitePart (κ := κ) u := by
   refine finsum_induction (· ∈ finitePart (κ := κ) u) (zero_mem_finitePart u)
-    (fun a b ha hb => (lemma_2_15_add u).1 a ha b hb) fun i => ?_
+    (fun a b ha hb => (finitePart_add_rules u).1 a ha b hb) fun i => ?_
   rcases t i with c | a
   exacts [c.2, zero_mem_finitePart u]
 
-/-- **Lemma 2.15**, *"the obvious operation"*: the `κ`-sum on `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}`.  Sizes
+/-- **The obvious operation**: the `κ`-sum on `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}`.  Sizes
 add: a family of finite total size (finitely many nonzero terms, all in `C₀`) is summed in the
 monoid `C₀`, and any other family sums to its total size, an infinite cardinal `≤ κ`.
 
@@ -90,10 +93,10 @@ noncomputable def splitSum {u : H} {ι : Type u} (hι : #ι ≤ κ) (t : ι → 
     Sum.inl ⟨∑ᶠ i, splitLeft (t i), finsum_splitLeft_mem t⟩
   else Sum.inr ⟨Cardinal.sum (fun i => splitSize (t i)), not_lt.mp hfin, sum_splitSize_le hι t⟩
 
-/-- **Lemma 2.15**, the sums: the bijection `equivFinitePartSumCard` carries the obvious sum
-`splitSum` to the `κ`-sum of `H`.
+/-- **The obvious operation**, the sums: the bijection `equivFinitePartSumCard` carries the obvious
+sum `splitSum` to the `κ`-sum of `H`.
 
-Paper proof: write each term as `m_i u`.  If the total size is finite, finitely many terms are
+Proof: write each term as `m_i u`.  If the total size is finite, finitely many terms are
 nonzero and all lie in `C₀`, so the `κ`-sum is a finite sum in `C₀`.  Otherwise the sum is
 `(Σ m_i) u` by Lemma 2.7(2), and `Σ m_i` is the total size: the finite `m_i ≠ 0` have size `1`,
 and `size ≤ m_i ≤ ℵ₀ · size` termwise, while the total size is infinite. -/
@@ -194,7 +197,7 @@ noncomputable def splitSumData {u : H} (hu : IsFaithful (κ := κ) u)
     simp only [equivFinitePartSumCard_splitSum]
     exact sumOf_sigma (h := ⟨h⟩) (hρ := fun i => ⟨hρ i⟩) (fun i r => equivFinitePartSumCard hu hgen (x i r)))
 
-/-- **Lemma 2.15**: `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` with the obvious operation `splitSum` is a
+/-- **The obvious operation**: `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` with the obvious operation `splitSum` is a
 `κ`-monoid. -/
 @[instance_reducible]
 noncomputable def splitKMonoid {u : H} (hu : IsFaithful (κ := κ) u)
@@ -208,15 +211,15 @@ theorem splitKMonoid_sumOf {u : H} (hu : IsFaithful (κ := κ) u)
     letI := splitKMonoid hu hgen
     ∑[≤ κ] i, t i = splitSum hι t := rfl
 
-/-- **Lemma 2.15**: a cyclic `κ`-monoid `H` generated by a faithful order-unit `u` is isomorphic,
-as a `κ`-monoid, to `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}` with the obvious operation: the bijection
-`n u ↦ n u`, `α u ↦ α` of `equivFinitePartSumCard` (read backwards) is a `κ`-homomorphism in
-both directions.
+/-- **Cyclic `κ`-monoids with a faithful generator, as `κ`-monoids**: a cyclic `κ`-monoid `H`
+generated by a faithful order-unit `u` is isomorphic, as a `κ`-monoid, to `C₀ ⊎ {α : ℵ₀ ≤ α ≤ κ}`
+with the obvious operation: the bijection `n u ↦ n u`, `α u ↦ α` of `equivFinitePartSumCard` (read
+backwards) is a `κ`-homomorphism in both directions.
 
-Paper proof: faithfulness makes `α ↦ α u` injective on infinite cardinals and keeps its image
-disjoint from `C₀` (`lemma_2_15`); that the sums correspond is
+Proof: faithfulness makes `α ↦ α u` injective on infinite cardinals and keeps its image
+disjoint from `C₀` (`cyclic_decomp_of_isFaithful`); that the sums correspond is
 `equivFinitePartSumCard_splitSum`. -/
-theorem lemma_2_15_kIso {u : H} (hu : IsFaithful (κ := κ) u)
+theorem cyclic_kIso_split {u : H} (hu : IsFaithful (κ := κ) u)
     (hgen : KGenerates κ ({u} : Set H)) :
     letI := splitKMonoid hu hgen
     IsKHom κ (equivFinitePartSumCard hu hgen) ∧ IsKHom κ (equivFinitePartSumCard hu hgen).symm ∧
@@ -239,7 +242,7 @@ section AddOfCard
 
 variable {H' : Type u} [KMonoid κ H']
 
-/-- **`add_λ(x) = add(⟨x⟩_λ)`** (tex 1783): the summands of `λx` are the summands of the elements of
+/-- **`add_λ(x) = add(⟨x⟩_λ)`** (tex 1612): the summands of `λx` are the summands of the elements of
 `⟨x⟩_λ = {αx : α ≤ λ}` (a set already closed under finite sums), for infinite `λ ≤ κ`.
 
 Paper proof: stated without proof.  If `y + z = αx` with `α ≤ λ`, then

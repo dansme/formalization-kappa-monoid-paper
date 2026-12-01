@@ -1,5 +1,5 @@
 /-
-**Definition 2.18 verbatim.**  `PaperLMonoid` transcribes the paper's definition of a
+**Definition 2.13 verbatim.**  `PaperLMonoid` transcribes the paper's definition of a
 `λ⁻`-monoid literally - a `Zero`, a map `Σ : H^(λ) → H` on the `λ`-indexed families of support
 `< λ`, (B1) at one distinguished index, (B2) for families with fewer than `λ` nonzero rows and
 columns and every bijection `λ × λ ≃ λ` - and `LMonoid.ofPaper` / `LMonoid.toPaper` show that it
@@ -17,15 +17,15 @@ open Cardinal Function Set
 
 namespace KappaMonoid
 
-/-! ## Definition 2.18 verbatim
+/-! ## Definition 2.13 verbatim
 
-`LMonoid` deviates from Definition 2.18 in the same three ways as `KMonoid` does from
+`LMonoid` deviates from Definition 2.13 in the same three ways as `KMonoid` does from
 Definition 2.1 (sums over arbitrary index types of size `< λ` rather than over `λ`-indexed
 families of support `< λ`; (B1) as the one-point law; the commutative monoid carried along), see
-`Paper/Definition21.lean`.  The one feature special to Definition 2.18 is that `Σ` is *partial*:
+`Paper/Definition21.lean`.  The one feature special to Definition 2.13 is that `Σ` is *partial*:
 it is only defined on `H^(λ)`, the families `λ → H` whose support has cardinality `< λ`. -/
 
-/-- **Definition 2.18**, verbatim: for a regular cardinal `λ`, a set `H` with an element `0` and
+/-- **Definition 2.13**, verbatim: for a regular cardinal `λ`, a set `H` with an element `0` and
 a map `Σ : H^(λ) → H`, where `H^(λ)` is the set of families `λ → H` of support `< λ`, such that
 
 * (B1) if `x ∈ H^(λ)` has `x i = 0` for all `i ≠ 0`, then `Σ x = x 0`;

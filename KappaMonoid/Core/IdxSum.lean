@@ -4,7 +4,7 @@ extension, by zero padding, to families indexed by an arbitrary type of cardinal
 (**Lemma 2.5** and the bullets after it).
 
 Both of the paper's definitions are of this shape: Definition 2.1 sums all `κ`-indexed families
-(`μ = κ`, `λ = κ⁺`, see `BareKMonoid`), Definition 2.18 sums the `λ`-indexed families of support
+(`μ = κ`, `λ = κ⁺`, see `BareKMonoid`), Definition 2.13 sums the `λ`-indexed families of support
 `< λ` (`μ = λ`, see `PaperLMonoid`).  The extension is done once, here, for both.
 -/
 import KappaMonoid.Core.SumData

@@ -313,7 +313,8 @@ does *not* follow here.
 (i) ⇒ (ii): each generator lies in `add` of the other, so conditions (i) and (ii) of Theorem 5.3
 hold — the first because `ℵ₀ x_j` absorbs `ℵ₀ x_i`, the second vacuously — and (iii) is assumed;
 Theorem 5.3 then realises `H`, and `[P₂] ≼ ℵ₀ [P₁]` in both directions makes both trace ideals `R`,
-so Proposition 5.4's hereditary half gives freeness.  (ii) ⇒ (i): freeness makes `ℵ₀ [P₁]` and
+so `traceIdeal_eq_iff_free` (Proposition 5.4's final statement in an earlier version of the
+paper) gives freeness.  (ii) ⇒ (i): freeness makes `ℵ₀ [P₁]` and
 `ℵ₀ [P₂]` both equal to `ℵ₀ [R]`, which is the hypothesis of Theorem 5.3(i) with `n = 0`. -/
 theorem corollary_5_5_two (hgen : KMonoid.KGenerates ℵ₀ ({x₁, x₂} : Set H))
     (hnoncyclic : ∀ x : H, ¬ KMonoid.KGenerates ℵ₀ ({x} : Set H)) :
@@ -361,7 +362,7 @@ theorem corollary_5_5_two (hgen : KMonoid.KGenerates ℵ₀ ({x₁, x₂} : Set 
     have ht₂ : traceIdeal R (V(R).rep (e' x₂)) = ⊤ :=
       traceIdeal_eq_top_of_addLe R (e' x₂) (e' x₁) (by rwa [Set.pair_comm]) hncp
         (hkey x₂ x₁ hx₁)
-    exact (prop_5_4_hereditary R Albrecht.exists_directSum_fg (e' x₁) (e' x₂) hgenp hncp).mp
+    exact (traceIdeal_eq_iff_free R Albrecht.exists_directSum_fg (e' x₁) (e' x₂) hgenp hncp).mp
       (ht₁.trans ht₂.symm)
   · rintro ⟨R, hring, hfree, e, hhom, hbij⟩
     -- Theorem 5.3's forward direction needs `EveryProjectiveIsSumOfFG`; freeness supplies it

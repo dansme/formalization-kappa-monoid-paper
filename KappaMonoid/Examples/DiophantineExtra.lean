@@ -1,7 +1,7 @@
 /-
-**§3.2, around Proposition 3.15**: the slack-variable construction and the failure of saturation
-over `F_κ`, the explicit descriptions of **Example 3.16**, and the paper's own families,
-listings and slack-variable extension of **Example 3.17**.
+**§3.2, around Proposition 3.14**: the slack-variable construction and the failure of saturation
+over `F_κ`, the explicit descriptions of **Example 3.15**, and the paper's own families,
+listings and slack-variable extension of **Example 3.16**.
 -/
 import KappaMonoid.Examples.Diophantine
 
@@ -105,7 +105,7 @@ noncomputable def pt3 (a b c : ℕ) : Fin 3 → Fcard (ℵ₀ : Cardinal.{u}) :=
 @[simp] theorem val_pt3_two (a b c : ℕ) : ((pt3.{u} a b c 2 : Fcard ℵ₀) : Cardinal.{u}) = c :=
   rfl
 
-/-! ## The prose before Proposition 3.15
+/-! ## The prose before Proposition 3.14
 
 Two remarks of the paper.  First, a system with inequalities can be rewritten without them by
 introducing one slack variable per inequality; over `ℕ₀^n` this changes the monoid only up to
@@ -129,7 +129,7 @@ theorem fcard_addLe_iff (hκ : ℵ₀ ≤ κ) (a b : Fcard κ) :
       ((le_of_eq hc.symm).trans (Fcard.le b))), Fcard.ext ?_⟩
     rw [Fcard.instKMonoid_add, Fcard.val_mk, ← hc]
 
-/-- **An equation is two inequalities** (the prose before Proposition 3.15): the system with every
+/-- **An equation is two inequalities** (the prose before Proposition 3.14): the system with every
 equation `A = B` replaced by the two inequalities `A ≤ B` and `B ≤ A`. -/
 def LinSystem.eqsAsIneqs (sys : LinSystem n) : LinSystem n where
   eqs := ∅
@@ -156,7 +156,7 @@ theorem LinSystem.solutions_eqsAsIneqs (sys : LinSystem n) (hκ : ℵ₀ ≤ κ)
     · exact ((key _ _).mp (heq p hp)).1
     · exact ((key _ _).mp (heq q hq)).2
 
-/-- **The slack-variable construction** (the prose before Proposition 3.15).  Given the
+/-- **The slack-variable construction** (the prose before Proposition 3.14).  Given the
 inequalities `A_j ≤ B_j` of a system as a family `e : Fin k → _`, the system in `n + k` unknowns
 with the same equations and congruences (in the first `n` unknowns) and, for each `j`, the
 equation `A_j(x) + s_j = B_j(x)` in the slack variable `s_j`.  It has no inequalities. -/
@@ -341,9 +341,9 @@ theorem LinSystem.slackVals_add (sys : LinSystem n) {k : ℕ}
   exact congrArg _ (by omega)
 
 /-- **The slack-variable construction is an isomorphism over `ℕ₀^n`** (the prose before
-Proposition 3.15): if `e` enumerates the inequalities of `sys`, then `x ↦ (x, B(x) - A(x))` is an
+Proposition 3.14): if `e` enumerates the inequalities of `sys`, then `x ↦ (x, B(x) - A(x))` is an
 isomorphism of monoids from `H = sys.finSolutions` onto `H' = (sys.withSlack e).finSolutions`,
-the monoid cut out by a system *without* inequalities.  Example 3.17's `example_3_17_slack_iso`
+the monoid cut out by a system *without* inequalities.  Example 3.16's `example_3_16_slack_iso`
 is the instance `x₁ ≤ x₂`. -/
 noncomputable def LinSystem.withSlackEquiv (sys : LinSystem n) {k : ℕ}
     (e : Fin k → (Fin n → ℕ) × (Fin n → ℕ)) (he : sys.ineqs = Set.range e) :
@@ -426,7 +426,7 @@ theorem mem_diagSystem_solutions' (hκ : ℵ₀ ≤ κ) (x : Fin 2 → Fcard κ)
     simpa using h
 
 /-- **Equations do not give saturated `κ`-submonoids of `F_κ^n`** (the prose before
-Proposition 3.15): for every infinite `κ` the `κ`-submonoid of `F_κ²` cut out by the single
+Proposition 3.14): for every infinite `κ` the `κ`-submonoid of `F_κ²` cut out by the single
 equation `x₁ = x₂` is not saturated, because `(ℵ₀, ℵ₀) = (ℵ₀, ℵ₀) + (0, 1)` while `(0, 1)` is not a
 solution.  Over `ℕ₀^n` such a monoid is saturated (`isSaturatedFin_of_ineqs_empty`). -/
 theorem not_isSaturated_diagSystem (hκ : ℵ₀ ≤ κ) :
@@ -454,15 +454,15 @@ theorem not_isSaturated_diagSystem (hκ : ℵ₀ ≤ κ) :
     rw [Fcard.instKMonoid_add]
     simp [Cardinal.add_one_eq le_rfl]
 
-/-! ## Example 3.16: the explicit descriptions -/
+/-! ## Example 3.15: the explicit descriptions -/
 
-/-- **Example 3.16**: `Ĥ = {(n, n) : n ∈ ℕ₀} ∪ {(ℵ₀, ℵ₀)}`.  Here `Ĥ = H + ℵ₀H` for the diagonal
-`H`, the universal `ℵ₀`-extension by `prop_3_15_two_of_ineqs_empty diagSystem rfl`. -/
+/-- **Example 3.15**: `Ĥ = {(n, n) : n ∈ ℕ₀} ∪ {(ℵ₀, ℵ₀)}`.  Here `Ĥ = H + ℵ₀H` for the diagonal
+`H`, the universal `ℵ₀`-extension by `prop_3_14_two_of_ineqs_empty diagSystem rfl`. -/
 theorem mem_alephExt_diagSystem_iff (x : Fin 2 → Fcard (ℵ₀ : Cardinal.{u})) :
     x ∈ diagSystem.alephExt ↔
       (∃ m : ℕ, ((x 0 : Fcard ℵ₀) : Cardinal.{u}) = m ∧ ((x 1 : Fcard ℵ₀) : Cardinal.{u}) = m) ∨
       (((x 0 : Fcard ℵ₀) : Cardinal.{u}) = ℵ₀ ∧ ((x 1 : Fcard ℵ₀) : Cardinal.{u}) = ℵ₀) := by
-  rw [example_3_16.{u}.2.2.1, mem_diagSystem_solutions]
+  rw [example_3_15.{u}.2.2.1, mem_diagSystem_solutions]
   constructor
   · intro h
     rcases lt_or_eq_of_le (Fcard.le (x 0)) with h0 | h0
@@ -473,15 +473,15 @@ theorem mem_alephExt_diagSystem_iff (x : Fin 2 → Fcard (ℵ₀ : Cardinal.{u})
 
 theorem diag_mem_alephExt (c : Fcard (ℵ₀ : Cardinal.{u})) :
     (fun _ => c) ∈ (diagSystem.alephExt : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u}))) := by
-  rw [example_3_16.{u}.2.2.1, mem_diagSystem_solutions]
+  rw [example_3_15.{u}.2.2.1, mem_diagSystem_solutions]
 
 /-- The diagonal map `F_{ℵ₀} → Ĥ`, `c ↦ (c, c)`. -/
 noncomputable def diagIncl (c : Fcard (ℵ₀ : Cardinal.{u})) :
     ↥(diagSystem.alephExt : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u}))) :=
   ⟨fun _ => c, diag_mem_alephExt c⟩
 
-/-- **Example 3.16**: `Ĥ ≅ F_{ℵ₀}` as `ℵ₀`-monoids, along `c ↦ (c, c)`. -/
-theorem example_3_16_iso :
+/-- **Example 3.15**: `Ĥ ≅ F_{ℵ₀}` as `ℵ₀`-monoids, along `c ↦ (c, c)`. -/
+theorem example_3_15_iso :
     letI := Fcard.instKMonoid (le_refl (ℵ₀ : Cardinal.{u}))
     letI := KMonoid.pi ℵ₀ (fun _ : Fin 2 => Fcard ℵ₀) (le_refl ℵ₀)
     letI := diagSystem.isKSubmonoid_alephExt.kmonoid
@@ -489,14 +489,14 @@ theorem example_3_16_iso :
   refine ⟨⟨Subtype.ext rfl, fun x => Subtype.ext rfl⟩, fun a b hab => ?_, fun z => ?_⟩
   · exact congrFun (congrArg Subtype.val hab) 0
   · have hz' : (z : Fin 2 → Fcard ℵ₀) ∈ diagSystem.solutions (le_refl (ℵ₀ : Cardinal.{u})) := by
-      rw [← example_3_16.{u}.2.2.1]; exact z.2
+      rw [← example_3_15.{u}.2.2.1]; exact z.2
     have hz := (mem_diagSystem_solutions _).mp hz'
     refine ⟨(z : Fin 2 → Fcard ℵ₀) 0, Subtype.ext (funext fun i => ?_)⟩
     fin_cases i
     · rfl
     · exact Fcard.ext hz
 
-/-- **Example 3.16**: the `ℵ₀`-submonoid of `F_{ℵ₀}²` cut out by `2x₁ = x₁ + x₂` is
+/-- **Example 3.15**: the `ℵ₀`-submonoid of `F_{ℵ₀}²` cut out by `2x₁ = x₁ + x₂` is
 `{(n, n)} ∪ {(ℵ₀, n) : n ∈ ℕ₀} ∪ {(ℵ₀, ℵ₀)}`. -/
 theorem mem_doubleSystem_solutions_iff (x : Fin 2 → Fcard (ℵ₀ : Cardinal.{u})) :
     x ∈ doubleSystem.solutions (le_refl (ℵ₀ : Cardinal.{u})) ↔
@@ -521,7 +521,7 @@ theorem mem_doubleSystem_solutions_iff (x : Fin 2 → Fcard (ℵ₀ : Cardinal.{
     · rw [two_mul, Cardinal.aleph0_add_aleph0, Cardinal.aleph0_add_nat]
     · rw [two_mul]
 
-/-! ## Example 3.17: `H = {(x, y) ∈ ℕ₀² : x ≤ y}` -/
+/-! ## Example 3.16: `H = {(x, y) ∈ ℕ₀² : x ≤ y}` -/
 
 /-- Membership in `H = {(x, y) ∈ ℕ₀² : x ≤ y}`, in natural numbers. -/
 theorem mem_finSolutions_ineqSystem_iff (x : Fin 2 → Fcard (ℵ₀ : Cardinal.{u})) :
@@ -570,8 +570,9 @@ theorem pt2_mem_ineq {m m' : ℕ} (h : m ≤ m') : pt2.{u} m m' ∈ ineqSystem.f
 theorem pt3_mem_slack (a c : ℕ) : pt3.{u} a (a + c) c ∈ slackSystem.finSolutions :=
   (mem_finSolutions_slackSystem_iff' _).mpr ⟨a, c, rfl, rfl, rfl⟩
 
-/-- **Example 3.17**: `ℵ₀H = {(0,0), (0,ℵ₀), (ℵ₀,ℵ₀)}`. -/
-theorem example_3_17_alephPart_ineq :
+/-- **`ℵ₀H` for `H = {(a,b) : a ≤ b}`** (an earlier version of Example 3.16 listed it; the current
+one lists only `H + ℵ₀H`): `ℵ₀H = {(0,0), (0,ℵ₀), (ℵ₀,ℵ₀)}`. -/
+theorem alephPart_ineqSystem_eq :
     alephPart '' (ineqSystem.finSolutions : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u})))
       = {x | (((x 0 : Fcard ℵ₀) : Cardinal.{u}), ((x 1 : Fcard ℵ₀) : Cardinal.{u})) ∈
           ({(0, 0), (0, ℵ₀), (ℵ₀, ℵ₀)} : Set (Cardinal.{u} × Cardinal.{u}))} := by
@@ -592,8 +593,8 @@ theorem example_3_17_alephPart_ineq :
         forall_fin_two' (by simp [h0]) (by simp [h1])⟩
     · exact ⟨pt2 1 1, pt2_mem_ineq le_rfl, forall_fin_two' (by simp [h0]) (by simp [h1])⟩
 
-/-- **Example 3.17**: `H + ℵ₀H = H ∪ {(n, ℵ₀) : n ∈ ℕ₀} ∪ {(ℵ₀, ℵ₀)}`. -/
-theorem example_3_17_alephExt_ineq :
+/-- **Example 3.16**: `H + ℵ₀H = H ∪ {(n, ℵ₀) : n ∈ ℕ₀} ∪ {(ℵ₀, ℵ₀)}`. -/
+theorem example_3_16_alephExt_ineq :
     (ineqSystem.alephExt : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u})))
       = {x | (∃ m m' : ℕ, m ≤ m' ∧
               ((x 0 : Fcard ℵ₀) : Cardinal.{u}) = m ∧ ((x 1 : Fcard ℵ₀) : Cardinal.{u}) = m') ∨
@@ -622,8 +623,9 @@ theorem example_3_17_alephExt_ineq :
     · exact ⟨pt2 0 0, pt2_mem_ineq le_rfl, pt2 1 1, pt2_mem_ineq le_rfl,
         forall_fin_two' (by simp [h0]) (by simp [h1])⟩
 
-/-- **Example 3.17**: `ℵ₀H' = {(0,0,0), (0,ℵ₀,ℵ₀), (ℵ₀,ℵ₀,0), (ℵ₀,ℵ₀,ℵ₀)}`. -/
-theorem example_3_17_alephPart_slack :
+/-- **`ℵ₀H'` for the slack form `H'`** (an earlier version of Example 3.16):
+`ℵ₀H' = {(0,0,0), (0,ℵ₀,ℵ₀), (ℵ₀,ℵ₀,0), (ℵ₀,ℵ₀,ℵ₀)}`. -/
+theorem alephPart_slackSystem_eq :
     alephPart '' (slackSystem.finSolutions : Set (Fin 3 → Fcard (ℵ₀ : Cardinal.{u})))
       = {x | (((x 0 : Fcard ℵ₀) : Cardinal.{u}), ((x 1 : Fcard ℵ₀) : Cardinal.{u}),
             ((x 2 : Fcard ℵ₀) : Cardinal.{u})) ∈
@@ -647,8 +649,8 @@ theorem example_3_17_alephPart_slack :
     · exact ⟨pt3 1 (1 + 1) 1, pt3_mem_slack 1 1,
         forall_fin_three' (by simp [h0]) (by simp [h1]) (by simp [h2])⟩
 
-/-- **Example 3.17**: `Ĥ' = H' + ℵ₀H' = H' ∪ {(n,ℵ₀,ℵ₀)} ∪ {(ℵ₀,ℵ₀,n)} ∪ {(ℵ₀,ℵ₀,ℵ₀)}`. -/
-theorem example_3_17_alephExt_slack :
+/-- **Example 3.16**: `Ĥ' = H' + ℵ₀H' = H' ∪ {(n,ℵ₀,ℵ₀)} ∪ {(ℵ₀,ℵ₀,n)} ∪ {(ℵ₀,ℵ₀,ℵ₀)}`. -/
+theorem example_3_16_alephExt_slack :
     (slackSystem.alephExt : Set (Fin 3 → Fcard (ℵ₀ : Cardinal.{u})))
       = {x | (∃ a c : ℕ, ((x 0 : Fcard ℵ₀) : Cardinal.{u}) = a ∧
               ((x 1 : Fcard ℵ₀) : Cardinal.{u}) = ((a + c : ℕ) : Cardinal.{u}) ∧
@@ -700,12 +702,12 @@ noncomputable def ptOneOne' :
 noncomputable def idx0 : Idx (ℵ₀ : Cardinal.{u}) := Classical.choice (nonempty_Idx le_rfl)
 
 open Classical in
-/-- **Example 3.17**: the paper's family `(a_i) = (0,1), (1,1), (1,1), …`. -/
+/-- **Example 3.16**: the paper's family `(a_i) = (0,1), (1,1), (1,1), …`. -/
 noncomputable def famA (i : Idx (ℵ₀ : Cardinal.{u})) :
     ↥(ineqSystem.finSolutions : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u}))) :=
   if i = idx0 then ptZeroOne else ptOneOne'
 
-/-- **Example 3.17**: the paper's family `(b_i) = (1,1), (1,1), …`. -/
+/-- **Example 3.16**: the paper's family `(b_i) = (1,1), (1,1), …`. -/
 noncomputable def famB (_ : Idx (ℵ₀ : Cardinal.{u})) :
     ↥(ineqSystem.finSolutions : Set (Fin 2 → Fcard (ℵ₀ : Cardinal.{u}))) :=
   ptOneOne'
@@ -720,7 +722,7 @@ theorem val_ksum_eq_aleph0 (z : Idx (ℵ₀ : Cardinal.{u}) → Fcard (ℵ₀ : 
   show ℵ₀ ≤ Cardinal.sum fun i => ((z i : Fcard ℵ₀) : Cardinal.{u})
   exact (Cardinal.infinite_iff.mp hz.to_subtype).trans (Cardinal.mk_support_le_sum _)
 
-/-- **Example 3.17**: the paper's families `a = (0,1), (1,1), (1,1), …` and `b = (1,1), (1,1), …`
+/-- **Example 3.16**: the paper's families `a = (0,1), (1,1), (1,1), …` and `b = (1,1), (1,1), …`
 both have `ℵ₀`-sum `(ℵ₀, ℵ₀)` — in `F_{ℵ₀}²`, hence in `H + ℵ₀H`, whose sums are computed there
 (`IsKSubmonoid.coe_ksum`) — but they are **not** `ℵ₀⁻`-braided in `H`.  So `H + ℵ₀H` is not
 braided over `H`.
@@ -730,7 +732,7 @@ Paper proof: a braiding would give `(l - 1, l) = u₀` and `(k, k) = v₁ + u₀
 additive map `H → ℕ₀` (`not_isBraidedOver_ineqSystem`): along `b` the slack vanishes, so every
 braiding term has slack `0`, whereas the piece of the braiding containing the `(0, 1)` of `a`
 has slack at least `1`. -/
-theorem example_3_17_families :
+theorem example_3_16_families :
     letI := Fcard.instKMonoid (le_refl (ℵ₀ : Cardinal.{u}))
     letI := KMonoid.pi ℵ₀ (fun _ : Fin 2 => Fcard ℵ₀) (le_refl ℵ₀)
     letI : AddCommMonoid ↥ineqSystem.finSolutions :=
@@ -809,13 +811,13 @@ theorem example_3_17_families :
 
 /-! ### `Ĥ` via the slack variable -/
 
-/-- **Example 3.17**, the composite statement: `Ĥ' = H' + ℵ₀H'`, pulled back along the
-isomorphism `H ≅ H'`, `(a, b) ↦ (a, b, b - a)` (`example_3_17_slack_iso`), is `ℵ₀⁻`-braided over
+/-- **Example 3.16**, the composite statement: `Ĥ' = H' + ℵ₀H'`, pulled back along the
+isomorphism `H ≅ H'`, `(a, b) ↦ (a, b, b - a)` (`example_3_16_slack_iso`), is `ℵ₀⁻`-braided over
 `H = {(x, y) ∈ ℕ₀² : x ≤ y}`; so it is the universal `ℵ₀`-extension of `H`
 (`isUniversalKExtension_slackSystem_alephExt`).
 
-Paper proof: `H'` is cut out by an equation, so Proposition 3.15(2) identifies `Ĥ'` as
-`H' + ℵ₀H'` (`prop_3_15_two_of_ineqs_empty`); a universal extension of a reduced monoid is braided
+Paper proof: `H'` is cut out by an equation, so Proposition 3.14(2) identifies `Ĥ'` as
+`H' + ℵ₀H'` (`prop_3_14_two_of_ineqs_empty`); a universal extension of a reduced monoid is braided
 over it (`isBraidedOver_of_isUniversalKExtension`), and braidedness moves along the isomorphism of
 bases (`IsBraidedOver.of_base_iso`). -/
 theorem isBraidedOver_slackSystem_alephExt :
@@ -845,20 +847,20 @@ theorem isBraidedOver_slackSystem_alephExt :
     LMonoid.isConical_of_injective (lam := ℵ₀) (κ := ℵ₀)
       (X := ↥slackSystem.finSolutions) (H := Fin 3 → Fcard ℵ₀)
       (fun h => (h : Fin 3 → Fcard ℵ₀)) (fun _ _ h => Subtype.ext h) rfl fun _ _ => rfl
-  -- Proposition 3.15(2) for `H'`, read as a braiding
+  -- Proposition 3.14(2) for `H'`, read as a braiding
   have hbr' := isBraidedOver_of_isUniversalKExtension Cardinal.isRegular_aleph0
-    (Order.le_succ ℵ₀) hcon (prop_3_15_two_of_ineqs_empty slackSystem slackSystem_ineqs)
+    (Order.le_succ ℵ₀) hcon (prop_3_14_two_of_ineqs_empty slackSystem slackSystem_ineqs)
   -- the isomorphism `H ≅ H'` and its inverse, as `ℵ₀⁻`-homomorphisms
   have hg : IsLMonoidHom (ℵ₀ : Cardinal.{u}) (fun x : ↥ineqSystem.finSolutions =>
       (⟨toSlack (x : Fin 2 → Fcard ℵ₀), toSlack_mem x.2⟩ : ↥slackSystem.finSolutions)) :=
     isLMonoidHom_aleph0_of_add (g := fun x : ↥ineqSystem.finSolutions =>
       (⟨toSlack (x : Fin 2 → Fcard ℵ₀), toSlack_mem x.2⟩ : ↥slackSystem.finSolutions))
-      (map_zero example_3_17_slack_iso.{u}) (map_add example_3_17_slack_iso.{u})
+      (map_zero example_3_16_slack_iso.{u}) (map_add example_3_16_slack_iso.{u})
   have hg' : IsLMonoidHom (ℵ₀ : Cardinal.{u}) (fun y : ↥slackSystem.finSolutions =>
       (⟨ofSlack (y : Fin 3 → Fcard ℵ₀), ofSlack_mem y.2⟩ : ↥ineqSystem.finSolutions)) :=
     isLMonoidHom_aleph0_of_add (g := fun y : ↥slackSystem.finSolutions =>
       (⟨ofSlack (y : Fin 3 → Fcard ℵ₀), ofSlack_mem y.2⟩ : ↥ineqSystem.finSolutions))
-      (map_zero example_3_17_slack_iso.{u}.symm) (map_add example_3_17_slack_iso.{u}.symm)
+      (map_zero example_3_16_slack_iso.{u}.symm) (map_add example_3_16_slack_iso.{u}.symm)
   exact hbr'.of_base_iso (Order.le_succ ℵ₀)
     (g := fun x : ↥ineqSystem.finSolutions =>
       (⟨toSlack (x : Fin 2 → Fcard ℵ₀), toSlack_mem x.2⟩ : ↥slackSystem.finSolutions))
@@ -867,7 +869,7 @@ theorem isBraidedOver_slackSystem_alephExt :
     (fun x => Subtype.ext (ofSlack_toSlack _))
     (fun y => Subtype.ext (toSlack_ofSlack y.2))
 
-/-- **Example 3.17**: `Ĥ ≅ Ĥ' = H' + ℵ₀H'`, i.e. `slackSystem.alephExt`, along
+/-- **Example 3.16**: `Ĥ ≅ Ĥ' = H' + ℵ₀H'`, i.e. `slackSystem.alephExt`, along
 `(a, b) ↦ (a, b, b - a)`, is the universal `ℵ₀`-extension of `H = {(x, y) ∈ ℕ₀² : x ≤ y}` — tested
 against `ℵ₀`-monoids in every universe `t`. -/
 theorem isUniversalKExtension_slackSystem_alephExt :
@@ -891,10 +893,10 @@ theorem isUniversalKExtension_slackSystem_alephExt :
   let := slackSystem.isKSubmonoid_alephExt.kmonoid
   exact isBraidedOver_slackSystem_alephExt.isUniversalKExtension (Order.le_succ ℵ₀)
 
-/-- **Example 3.17**, the closing sentence: in `Ĥ'` the `ℵ₀`-sum of the slack form of `(a_i)` is
-`(ℵ₀, ℵ₀, 1)`, that of `(b_i)` is `(ℵ₀, ℵ₀, 0)`; so `Ĥ` distinguishes the two non-braided
-families. -/
-theorem example_3_17_slack_sums :
+/-- **Example 3.16**, a sentence the current version comments out: in `Ĥ'` the `ℵ₀`-sum of the slack
+form of `(a_i)` is `(ℵ₀, ℵ₀, 1)`, that of `(b_i)` is `(ℵ₀, ℵ₀, 0)`; so `Ĥ` distinguishes the two
+non-braided families. -/
+theorem slackSystem_families_sums :
     letI := Fcard.instKMonoid (le_refl (ℵ₀ : Cardinal.{u}))
     letI := KMonoid.pi ℵ₀ (fun _ : Fin 3 => Fcard ℵ₀) (le_refl ℵ₀)
     (∀ j : Fin 3, (((KMonoid.ksum (κ := ℵ₀) fun i =>

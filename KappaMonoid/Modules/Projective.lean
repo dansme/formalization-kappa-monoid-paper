@@ -166,7 +166,7 @@ theorem exists_class_of_summand_projClass (a : Quotient (summandSetoid R κ))
   exact ⟨e1.trans e2.symm⟩
 
 /-- **`V^κ(R)` is closed under direct summands.**  This is the property §4 needs and the class
-of free modules of §2.3 lacks. -/
+of free modules (`Modules/Rings/FreeModules.lean`) lacks. -/
 instance instIsSummandClosed (hκ : ℵ₀ ≤ κ) : (projClass R κ hκ).IsSummandClosed where
   exists_of_isCompl := exists_class_of_summand_projClass R κ
 

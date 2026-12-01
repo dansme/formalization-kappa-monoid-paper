@@ -63,7 +63,7 @@ theorem csum_le_of_le {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {ι : Type u} (h
 
 /-! ## Examples 2.3(3) and its `λ⁻` analogue: the cardinals below a bound
 
-Examples 2.3(3) is the `κ`-monoid `F_κ` of cardinals `≤ κ`; §2.4 uses the same construction for
+Examples 2.3(3) is the `κ`-monoid `F_κ` of cardinals `≤ κ`; §2.3 uses the same construction for
 the `λ⁻`-monoid `F_{λ⁻}` of cardinals `< λ`.  Since `α ≤ κ ↔ α < κ⁺`, these are one type, and
 `Fcard κ` is by definition `LCard κ⁺`. -/
 
@@ -89,7 +89,7 @@ noncomputable def sumData (hlam : lam.IsRegular) : SumData lam (LCard lam) where
   sum_unique _ x := ext (csum_unique fun i => (x i : Cardinal.{u}))
   sum_sigma _ _ x _ := ext (csum_sigma fun i j => (x i j : Cardinal.{u}))
 
-/-- The cardinals `< λ` form a `λ⁻`-monoid (the free `λ⁻`-monoid on one generator, §2.4).
+/-- The cardinals `< λ` form a `λ⁻`-monoid (the free `λ⁻`-monoid on one generator, §2.3).
 Its neutral element is the cardinal `0` and its addition is addition of cardinals; both are
 *derived* from `Σ` by Lemma 2.5, see `val_zero` and `val_add`. -/
 @[instance_reducible]

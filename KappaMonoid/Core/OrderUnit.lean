@@ -4,12 +4,13 @@ Section 2.2 of
   Zahra Nazemian and Daniel Smertnig,
   *A monoid-theoretical approach to infinite direct-sum decompositions of modules*.
 
-Order-units: Definition 2.11 (the algebraic preorder), Definition 2.12 (order-units and faithful
-order-units), the `size` function with the filtration it induces, and Lemma 2.14.
+Order-units: Definition 2.11 and Lemma 2.12.  Also kept, from an earlier version of the paper
+that the current one shortened: the algebraic preorder `≼`, faithful order-units, and the `size`
+function with the filtration it induces.
 
-The relation of Definition 2.11 is written `≼` rather than `≤`.  It is reflexive and transitive
-but not antisymmetric — `not_antisymm` reproduces the paper's counterexample — so none of
-Mathlib's canonically-ordered monoid classes applies.
+The preorder is written `≼` rather than `≤`; Definition 2.11 spells it out as `x + y = κ u`.  It
+is reflexive and transitive but not antisymmetric (`not_antisymm`), so none of Mathlib's
+canonically-ordered monoid classes applies.
 -/
 import KappaMonoid.Core
 import Mathlib.Data.ZMod.Basic
@@ -20,10 +21,10 @@ open Cardinal
 
 namespace KappaMonoid
 
-/-! ## Definition 2.11: the algebraic preorder -/
+/-! ## The algebraic preorder -/
 
-/-- **Definition 2.11**: `a ≼ b` if `a + c = b` for some `c`.  Stated for an arbitrary
-commutative monoid; the paper introduces it for a `κ`-monoid. -/
+/-- **The algebraic preorder**: `a ≼ b` if `a + c = b` for some `c`.  Stated for an arbitrary
+commutative monoid.  The paper writes it out where it is used (Definition 2.11). -/
 def AddLe {M : Type v} [AddCommMonoid M] (a b : M) : Prop := ∃ c : M, a + c = b
 
 @[inherit_doc] scoped infix:50 " ≼ " => AddLe
@@ -54,8 +55,8 @@ theorem add_le_add {a b c d : M} (hac : a ≼ c) (hbd : b ≼ d) : a + b ≼ c +
 
 end AddLe
 
-/-- The preorder of Definition 2.11 is not antisymmetric: the paper's example is `ℕ₀` modulo
-`n ∼ n + 2`, i.e. `ZMod 2`, where `0 ≼ 1` and `1 ≼ 0` but `0 ≠ 1`. -/
+/-- The preorder `≼` is not antisymmetric: an example of an earlier version of the paper is `ℕ₀`
+modulo `n ∼ n + 2`, i.e. `ZMod 2`, where `0 ≼ 1` and `1 ≼ 0` but `0 ≠ 1`. -/
 theorem not_antisymm :
     ¬ ∀ (M : Type) (_ : AddCommMonoid M) (a b : M), a ≼ b → b ≼ a → a = b := fun hcon =>
   absurd (hcon (ZMod 2) inferInstance 0 1 ⟨1, by decide⟩ ⟨1, by decide⟩) (by decide)
@@ -79,13 +80,14 @@ theorem cmul_le_cmul {γ α : Cardinal.{u}} (hγ : γ ≤ κ) (hα : α ≤ κ) 
   exact ⟨cmul (κ := κ) δ hδκ u,
     (cmul_add hγ hδκ hsum u).symm.trans (cmul_congr hδ.symm hsum hα u)⟩
 
-/-! ## Definition 2.12: order-units -/
+/-! ## Definition 2.11: order-units -/
 
-/-- **Definition 2.12(1)**: `u` is an *order-unit* if `x ≼ κ u` for every `x ∈ H`. -/
+/-- **Definition 2.11**: `u` is an *order-unit* if for every `x ∈ H` there is `y ∈ H` with
+`x + y = κ u`, that is, `x ≼ κ u`. -/
 def IsOrderUnit (u : H) : Prop := ∀ x : H, x ≼ cmul (κ := κ) κ le_rfl u
 
-/-- **Definition 2.12(2)**: an order-unit `u` is *faithful* if `β u ⋠ α u` for all cardinals
-`α < β ≤ κ` with `β` infinite. -/
+/-- **Faithful order-units** (an earlier version of the paper; the current one omits them): an
+order-unit `u` is *faithful* if `β u ⋠ α u` for all cardinals `α < β ≤ κ` with `β` infinite. -/
 def IsFaithful (u : H) : Prop :=
   IsOrderUnit (κ := κ) u ∧ ∀ (α β : Cardinal.{u}) (hα : α ≤ κ) (hβ : β ≤ κ), α < β → ℵ₀ ≤ β →
     ¬ (cmul (κ := κ) β hβ u ≼ cmul (κ := κ) α hα u)
@@ -93,11 +95,11 @@ def IsFaithful (u : H) : Prop :=
 /-- A faithful order-unit satisfies no finite relation with `0`: `n • u = 0` is impossible for
 `n ≥ 1`, so the cyclic monoid it generates is never a group.
 
-Paper proof: `ℵ₀ u = (ℵ₀ · n) u = ℵ₀ (n u) = ℵ₀ · 0 = 0 = 0 · u`, and faithfulness forbids
+Proof: `ℵ₀ u = (ℵ₀ · n) u = ℵ₀ (n u) = ℵ₀ · 0 = 0 = 0 · u`, and faithfulness forbids
 `ℵ₀ u ≼ 0 u`.
 
-This is what rules out `C_{0,n}` in Proposition 2.16, and with it the zero ring: `C_{0,n}` is a
-group, and a nonzero ring never has `R^0 ≅ R^n`. -/
+This is what rules out `C_{0,n}` in `freeClass_realises_of_isFaithful`, and with it the zero ring:
+`C_{0,n}` is a group, and a nonzero ring never has `R^0 ≅ R^n`. -/
 theorem nsmul_ne_zero_of_faithful {u : H} (hu : IsFaithful (κ := κ) u) {n : ℕ} (hn : 1 ≤ n) :
     n • u ≠ 0 := by
   intro h
@@ -117,9 +119,9 @@ theorem nsmul_ne_zero_of_faithful {u : H} (hu : IsFaithful (κ := κ) u) {n : �
   exact hu.2 0 ℵ₀ zero_le hℵ₀ Cardinal.aleph0_pos le_rfl
     (AddLe.of_eq (hz.trans (cmul_zero_cardinal u).symm))
 
-/-! ## Lemma 2.14 -/
+/-! ## Lemma 2.12 -/
 
-/-- **Lemma 2.14**: if `t = κ u + l` then `t = κ u`.
+/-- **Lemma 2.12**: if `t = κ u + l` then `t = κ u`.
 
 Paper proof: `l ≼ κu` gives `l + l' = κu`, hence `l + κu = κu` by Lemma 2.8(2), hence
 `t = κu + l = κu`. -/
@@ -237,7 +239,7 @@ theorem size_cmul {u : H} (hu : IsFaithful (κ := κ) u) {β : Cardinal.{u}} (h�
     exact hcon
 
 /-- **The order-unit `u` is faithful exactly when every inclusion in its filtration is proper.**
-This is the characterisation stated in §2.2 after the definition of `size`. -/
+This is the characterisation an earlier version of the paper stated after defining `size`. -/
 theorem isFaithful_iff {u : H} (hu : IsOrderUnit (κ := κ) u) :
     IsFaithful (κ := κ) u ↔
       ∀ (α β : Cardinal.{u}), α < β → β ≤ κ → ℵ₀ ≤ β →

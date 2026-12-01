@@ -14,10 +14,10 @@ The development is layered by subject, and each layer is an entry point of its o
 | `Bergman/` | ForMathlib | the Bergman–Dicks realisation theorem, proved; no `κ`-monoids |
 | `Core/` | ForMathlib | `LMonoid`, `KMonoid`, sums, homomorphisms, sub-objects, `add x`, order units, free and cyclic monoids |
 | `Braiding/` | Core | braidings (Def. 3.1), Prop. 3.9, universal `κ`-extensions, Thm 3.11, Lemma 3.13 |
-| `Modules/` | Braiding, Bergman | `ModuleClass`, Thm 4.3, projectives, Cor. 4.5–4.7, the ring examples of §2.2–2.3 |
-| `Examples/` | Braiding | the concrete monoids: `TrivExt`, `ℝ≥0∞`, linear systems, `ℝ≥0 ∪ ℝ̃>0 ∪ {∞}` |
-| `TwoGen/` | Modules | §5: forms, Lemmas 5.1–5.2, Thm 5.3, Prop. 5.4, Cor. 5.5 |
-| `Paper/` | everything | the paper's numbered statements, and nothing else |
+| `Modules/` | Braiding, Bergman | `ModuleClass`, Thm 4.3, projectives, Cor. 4.5–4.7, progenerators,
+free and semisimple rings | | `Examples/` | Braiding | the concrete monoids: `TrivExt`, `ℝ≥0∞`,
+linear systems, `ℝ≥0 ∪ ℝ̃>0 ∪ {∞}` | | `TwoGen/` | Modules | §5: forms, Lemmas 5.1–5.2, Thm 5.3,
+Prop. 5.4, Cor. 5.5 | | `Paper/` | everything | the paper's numbered statements, and nothing else |
 
 `Core/` and the monoid-theoretic half of `Braiding/`, `Examples/` and `TwoGen/` mention no module.
 Nothing uses an axiom beyond Lean's own; `Paper/` is what to read against the PDF.
@@ -58,6 +58,7 @@ import KappaMonoid.Modules.Rings.Semisimple
 import KappaMonoid.Modules.Rings.Progenerator
 import KappaMonoid.Modules.Rings.CyclicRealisable
 import KappaMonoid.Modules.Transport
+import KappaMonoid.Modules.Representatives
 import KappaMonoid.Modules.Corollary47
 import KappaMonoid.Examples
 import KappaMonoid.TwoGen

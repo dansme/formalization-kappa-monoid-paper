@@ -1,12 +1,12 @@
 /-
 **Section 5, unnumbered claims — the realisation statements.**
 
-* **The remark before Corollary 5.5** (`kappa_monoids.tex:2237–2240`): if `H ≅ V^{ℵ₀}(R)` for a
+* **The remark before Corollary 5.5** (`kappa_monoids.tex:1988–1989`): if `H ≅ V^{ℵ₀}(R)` for a
   ring over which every projective module is a direct sum of finitely generated ones, then for
   every field `k` also `H ≅ V^{ℵ₀}(S)` for a hereditary `k`-algebra `S` (`remark_before_5_5`).
   This rests on the Bergman–Dicks realisation theorem, through Corollary 4.7(1).
 
-* **The §5 preamble** (`kappa_monoids.tex:1989–1992`): a cyclic `ℵ₀`-monoid `⟨x⟩` is
+* **The §5 preamble** (`kappa_monoids.tex:1772–1773`): a cyclic `ℵ₀`-monoid `⟨x⟩` is
   `V^{ℵ₀}(R)` for a nonzero hereditary ring `R` iff `ℵ₀ x ≠ n x` for every `n ∈ ℕ₀`
   (`cyclic_realizable_iff`), equivalently iff it is `C ∪ {∞}` for a nonzero cyclic monoid `C`
   (`cyclic_realizable_iff_withTop`).  The monoid theory behind it is in `TwoGen/Extra.lean`.
@@ -26,7 +26,7 @@ open KMonoid
 
 /-! ## The remark before Corollary 5.5 -/
 
-/-- **The remark before Corollary 5.5** (`kappa_monoids.tex:2237–2240`): *"if
+/-- **The remark before Corollary 5.5** (`kappa_monoids.tex:1988–1989`): *"if
 `H ≅ V^{ℵ₀}(R)` for a ring whose projective modules are direct sums of finitely generated
 modules, then … `H ≅ V^{ℵ₀}(S)` for a hereditary `k`-algebra `S`, for an arbitrary field `k`."*
 
@@ -72,13 +72,13 @@ theorem nontrivial_of_realization (R : Type u) [Ring R] (e : V(R).carrier → H)
   have : Subsingleton (V(R).rep p) := Module.subsingleton R _
   exact hx ((congrArg e (V(R).eq_zero_of_subsingleton this)).trans he.1)
 
-/-- **The §5 preamble, forward half** (`kappa_monoids.tex:1989`), for *any* nonzero ring: if a
+/-- **The §5 preamble, forward half** (`kappa_monoids.tex:1772`), for *any* nonzero ring: if a
 cyclic `ℵ₀`-monoid `⟨x⟩` is `V^{ℵ₀}(R)` with `R ≠ 0`, then `ℵ₀ x ≠ n x` for every `n ∈ ℕ₀`.
 Hereditariness is not needed.
 
-Paper proof (unwritten): `[R]` is a faithful order-unit of `V^{ℵ₀}(R)` (Example 2.13, which uses
-invariance of infinite rank), so its image in `H` is one, and `ne_nsmul_of_isFaithful`
-applies. -/
+Paper proof (unwritten): `[R]` is a faithful order-unit of `V^{ℵ₀}(R)`
+(`Projective.isFaithful_unitClass`, which uses invariance of infinite rank), so its image in `H` is
+one, and `ne_nsmul_of_isFaithful` applies. -/
 theorem ne_nsmul_of_realization {x : H} (hgen : KGenerates (ℵ₀ : Cardinal.{u}) ({x} : Set H))
     (R : Type u) [Ring R] [Nontrivial R] (e : V(R).carrier → H) (he : IsKHom ℵ₀ e)
     (hbij : Function.Bijective e) (n : ℕ) : ℵ₀∙x ≠ n • x := by
@@ -87,7 +87,7 @@ theorem ne_nsmul_of_realization {x : H} (hgen : KGenerates (ℵ₀ : Cardinal.{u
     Projective.isFaithful_unitClass R ℵ₀ le_rfl k
   exact ne_nsmul_of_isFaithful hgen (isFaithful_map_of_bijective he hbij hfaith) n
 
-/-- **The §5 preamble, backward half** (`kappa_monoids.tex:1989`): if `ℵ₀ x ≠ n x` for every
+/-- **The §5 preamble, backward half** (`kappa_monoids.tex:1772`): if `ℵ₀ x ≠ n x` for every
 `n ∈ ℕ₀`, then for every field `k` the cyclic `ℵ₀`-monoid `⟨x⟩` is `V^{ℵ₀}(R)` for a nonzero
 hereditary `k`-algebra `R`.
 
@@ -105,7 +105,7 @@ theorem realization_of_ne {x : H} (hgen : KGenerates (ℵ₀ : Cardinal.{u}) ({x
     exact hx 0 (by rw [cmul_zero, zero_nsmul])
   exact ⟨R, hR, halg, hher, nontrivial_of_realization R e he hbij hx0, e, he, hbij⟩
 
-/-- **The §5 preamble** (`kappa_monoids.tex:1989–1991`): *"a cyclic `ℵ₀`-monoid with generator
+/-- **The §5 preamble** (`kappa_monoids.tex:1772`): *"a cyclic `ℵ₀`-monoid with generator
 `x` can be realized as `V^{ℵ₀}(R)` of a nonzero hereditary ring if and only if `ℵ₀x ≠ nx` for all
 `n ∈ ℕ₀`."*
 
@@ -123,7 +123,7 @@ theorem cyclic_realizable_iff {x : H} (hgen : KGenerates (ℵ₀ : Cardinal.{u})
     obtain ⟨R, hR, -, hher, hnt, e, he, hbij⟩ := realization_of_ne hgen hx (ULift.{u} ℚ)
     exact ⟨R, hR, hnt, hher, e, he, hbij⟩
 
-/-- **The §5 preamble, second sentence** (`kappa_monoids.tex:1992`): a cyclic `ℵ₀`-monoid is
+/-- **The §5 preamble, second sentence** (`kappa_monoids.tex:1773`): a cyclic `ℵ₀`-monoid is
 `V^{ℵ₀}(R)` for a nonzero hereditary ring iff it is `C ∪ {∞}` for a nonzero (reduced) cyclic
 monoid `C` — `cyclic_realizable_iff` combined with `ne_nsmul_iff_exists_withTop`, whose docstring
 records why `C` is taken reduced. -/

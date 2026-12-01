@@ -108,7 +108,7 @@ unbuilt edits to the file's imports; and a new file importing another new file n
   auto-binding (see trap 5).
 - **Prove at the `λ⁻` level and specialise to `κ`.** `KMonoid κ H` *is* `LMonoid (Order.succ κ) H`
   plus `ℵ₀ ≤ κ`, and `#ι ≤ κ ↔ #ι < Order.succ κ`.  `LMonoid` extends `SumData` (the bare
-  summation of Definition 2.18) and `AddCommMonoid`; the raw axioms `SumData.sum_congr`,
+  summation of Definition 2.13) and `AddCommMonoid`; the raw axioms `SumData.sum_congr`,
   `sum_unique`, `sum_sigma` and `add_eq_sum` take explicit bounds and are for *building*
   instances.  Proofs use `LMonoid.lsumOf` (`∑[λ]`) and its API: `lsumOf_equiv`/`lsumOf_reindex`,
   `lsumOf_unique`, `lsumOf_sigma`, `lsumOf_sumType`, `lsumOf_prod`, `lsumOf_const`.
@@ -130,7 +130,7 @@ unbuilt edits to the file's imports; and a new file importing another new file n
   are scoped `notation` in namespace `KappaMonoid`, not definitions: they expand to exactly the term
   that used to be written, so `rw` and every existing lemma still apply. State finite multiples as
   `n • x` (`KMonoid.cmul_natCast`) rather than `cmul (n : Cardinal) _ x`.
-- **Docstrings** open with the bold paper reference — `**Lemma 3.14(2)**`, `**Examples 3.3(2)**` —
+- **Docstrings** open with the bold paper reference — `**Lemma 3.13(2)**`, `**Examples 3.3(2)**` —
   and, when the argument is not obvious, carry a `Paper proof:` paragraph paraphrasing the source.
   This is the main navigation aid in the repo; keep it up.
 - **Instances**: defs producing them carry `@[instance_reducible]`. Instances that depend on
@@ -151,9 +151,10 @@ unbuilt edits to the file's imports; and a new file importing another new file n
   `IsHereditary`.  Every statement is the paper's statement for `Rᵐᵒᵖ`.
 - **Anything the paper does not say is documented twice**: in the docstring of the affected result
   and as a one-line bullet in the "Differences from the paper" section of `README.md`, which is the
-  authoritative list.  The current version of the paper states the four hypotheses that used to be
-  deviations — `m ≥ 1` in Leavitt's theorem, `reduced` in Theorem 3.12, no inequalities in
-  Proposition 3.15(2), `EveryProjectiveIsSumOfFG` in Theorem 5.3.  What remains are the places
+  authoritative list.  The current version of the paper states the three hypotheses that used to be
+  deviations — `reduced` in Theorem 3.11, no inequalities in Proposition 3.14(2),
+  `EveryProjectiveIsSumOfFG` in Theorem 5.3 (a fourth, `m ≥ 1` in Leavitt's theorem, left the paper
+  with the theorem).  What remains are the places
   where the formalisation is deliberately *stronger* and the two hypotheses the paper leaves
   implicit (`κ > ℵ₀` in `LMonoid.ofCompatible`, `C` reduced in the §5 preamble).  Not every extra
   hypothesis is a deviation: `EveryProjectiveIsSumOfFG` in Corollary 5.5(1) and (3) is the paper's own condition,
@@ -180,7 +181,7 @@ re-deriving them.
    universe is auto-bound to a *fresh* variable and the proof fails with `constant has level params
    [u, u_1]`. Write `LinSystem.IsSaturatedFin.{u} sys`. Same for a conjunction whose parts each
    mention a universe-polymorphic constant: without ascriptions they end up about *different*
-   universes (`example_3_15` had three).
+   universes (one example statement had three).
 6. **`(u := u)` is never valid** for a universe parameter. Use a type ascription:
    `letI : KMonoid (ℵ₀ : Cardinal.{u}) RTilde := instKMonoid`.
 7. **`IsLMonoidHom`/`IsLHom` are plain `def`s**, so an expected type gets unfolded to a `∀` and
@@ -255,12 +256,12 @@ The tree is layered by subject, not by paper section, and the layering is enforc
 |---|---|
 | `ForMathlib/` | no `κ`-monoid content, no repo dependencies, never rebuilt: `TraceIdeal.lean`, `NatBlocks.lean`, `Finprod.lean`, `Hereditary.lean` (`IsLeftHereditary`/`IsRightHereditary`/`IsHereditary`), `FreeRank.lean` (invariance of infinite rank), `HomDirectSum.lean` + `SimpleMultiplicity.lean` (multiplicities of simple modules), `CyclicMonoid.lean` (the classification, and `C_{m,n}` as a monoid), `Kaplansky.lean`, `Albrecht.lean`, `ProjectiveSplit.lean` (a surjection onto a projective splits; a one-sided inverse gives an idempotent), `CardinalSum.lean` (cardinal sums over a support, sums of naturals).  Mathlib has none of them |
 | `Bergman/` | the Bergman–Dicks realisation theorem, ring theory with no `κ`-monoids; imports only Mathlib and `ForMathlib/`.  `Index.lean` (Bergman's numbered results → declarations, like the `Paper/` indices), `Realization.lean` (the statement, `bergmanDicksData`, and the route), `MainRing` (the presented ring), `QuasiFree` (heredity), `Steps`/`Stages` (`V` one relation at a time), `Morita`, `Coprod`, and `Core/` for Bergman's coproduct theorem (§§4–9 of *Modules over coproducts of rings*: `Std`, `Support`, `Pure`, `Moves`, `Prop62`, `Prop82`, `Prop8`, `Main`) |
-| `Core/` | the monoid theory: `Index`, `SumData`, `CardLT` (the bounds `#ι < λ`, `#ι ≤ κ` as instances), `LamSmall` (the `lam_small` tactic and the `∑[λ]` notation), `LMonoid`, `KMonoid`, `Subobject` (homs, `⟨S⟩_κ`, `IsLSubset`), `IdxSum` (a sum on `Idx μ`-indexed families extended by zero padding, shared by Definitions 2.1 and 2.18), `Bare` (Definition 2.1, `KMonoid.ofBare`), `LHom`, `Cardinal` (`F_κ`), `Free`, `OrderUnit`, `Cyclic`, `AddOf`, `OrderUnitTransfer`, `OrderUnitIso`, `CyclicExtra` (Lemma 2.15 as a `κ`-iso), `Compatible` (Remark 2.19) |
-| `Braiding/` | `Defs` (`BraidingData`, `IsBraided`, Lemma 3.6), `TransAleph0` (3.7, 3.8 at `λ = ℵ₀`), `Sums` (3.2, 3.4, `mk_support_lt`, `telescope` and `rect`, the cut `μ ≤ α` for the `ι × ℕ` normal form), `TransUncountable` (3.7, 3.8 at `λ > ℵ₀`, and the uniform statements), `Over`, `WellOrder` (Lemmas 3.4(2)(3) and 3.5: the `ι × ℕ` normal form *is* Definition 3.1(1) over any limit well-order), `UnivAux`, `Prop310`, `UnivExt` (Thm 3.12), `Saturated` (Lemma 3.14), `Components` (Remark 3.9), `BaseIso` (isomorphic bases, isomorphic extensions) |
-| `Modules/` | `Small`, `DirectSum`, `Class`, `Theorem43`, `SmallPart`, `Projective` (Cor. 4.5, Kaplansky), `Corollary47`, `Transport` (Example 4.2, "`V^{ℵ₀}(R)` determines `V^κ(R)`", Cor. 4.6 hereditary), and `Rings/` for §2.2–2.3 (incl. `Progenerator`, `CyclicRealisable`) |
-| `Examples/` | `TrivExt`, `ENNReal`, `NatBraiding` (Examples 3.3(1), `ℕ₀ ∪ {∞}`), `Diophantine` (§3.2, Examples 3.16 and 3.17), `NNReal` (braiding in `ℝ≥0`), `Reals` (`ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`, and `ℚ≥0`), `RealsExtra`, `DiophantineExtra` (Examples 3.16, 3.17 in full, slack variables), `Dedekind` (Examples 4.8(4)) |
+| `Core/` | the monoid theory: `Index`, `SumData`, `CardLT` (the bounds `#ι < λ`, `#ι ≤ κ` as instances), `LamSmall` (the `lam_small` tactic and the `∑[λ]` notation), `LMonoid`, `KMonoid`, `Subobject` (homs, `⟨S⟩_κ`, `IsLSubset`), `IdxSum` (a sum on `Idx μ`-indexed families extended by zero padding, shared by Definitions 2.1 and 2.13), `Bare` (Definition 2.1, `KMonoid.ofBare`), `LHom`, `Cardinal` (`F_κ`), `Free`, `OrderUnit`, `Cyclic`, `AddOf`, `OrderUnitTransfer`, `OrderUnitIso`, `CyclicExtra` (cyclic `κ`-monoids with a faithful generator, as a `κ`-iso), `Compatible` (Remark 2.14) |
+| `Braiding/` | `Defs` (`BraidingData`, `IsBraided`, Lemma 3.6), `TransAleph0` (3.7, 3.8 at `λ = ℵ₀`), `Sums` (3.2, 3.4, `mk_support_lt`, `telescope` and `rect`, the cut `μ ≤ α` for the `ι × ℕ` normal form), `TransUncountable` (3.7, 3.8 at `λ > ℵ₀`, and the uniform statements), `Over`, `WellOrder` (Lemmas 3.4(2)(3) and 3.5: the `ι × ℕ` normal form *is* Definition 3.1(1) over any limit well-order), `UnivAux`, `Prop39`, `UnivExt` (Thm 3.11), `Saturated` (Lemma 3.13), `Components` (common coarsenings of small partitions), `BaseIso` (isomorphic bases, isomorphic extensions) |
+| `Modules/` | `Small`, `DirectSum`, `Class`, `Theorem43`, `SmallPart`, `Projective` (Cor. 4.5, Kaplansky), `Corollary47`, `Representatives` (Examples 2.3(4): the choice of representatives does not matter), `Transport` (Example 4.2, "`V^{ℵ₀}(R)` determines `V^κ(R)`", Cor. 4.6 hereditary), and `Rings/` for §2.2 and the dropped realisation results (incl. `Progenerator`, `CyclicRealisable`, `Semisimple`) |
+| `Examples/` | `TrivExt`, `ENNReal`, `NatBraiding` (Examples 3.3(1), `ℕ₀ ∪ {∞}`), `Diophantine` (§3.2, Examples 3.15 and 3.16), `NNReal` (braiding in `ℝ≥0`), `Reals` (`ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`, and `ℚ≥0`), `RealsExtra`, `DiophantineExtra` (Examples 3.15, 3.16 in full, slack variables), `Dedekind` (Examples 4.8(4)) |
 | `TwoGen/` | §5: `Forms`, `Prelim`, `Lemma52`, `Lemma51`, `Realization`, `Trace`, `Corollary55`, `Counterexample`, `Extra` (the §5 preamble, monoid side), `ExtraRealization`.  `Forms`, `Prelim`, `Lemma52`, `Counterexample` and `Extra` are pure monoid theory |
-| `Paper/` | the paper's numbered results and nothing else; nothing depends on it.  Besides the four `Section` indices: `Definition21`/`Definition218` (literal transcriptions), `Section5Extra`, `Examples48` |
+| `Paper/` | the paper's numbered results and nothing else (plus a block for what a revision dropped, below); nothing depends on it.  Besides the four `Section` indices: `Definition21`/`Definition213` (literal transcriptions), `Section5Extra`, `Examples48` |
 
 `Comparator/` (outside the layering, its own `lean_lib`, not in the root target) is the
 self-contained challenge for the comparator: `Challenge.lean` restates the main results from
@@ -278,7 +279,12 @@ check will not catch that — it only catches imports.
 which bundles the section's standing assumptions, and `Section5Extra.lean` adds the unnumbered
 claims of §5; `Paper/Section{2,3,4}.lean` are `alias` indices.  A new headline result belongs there
 too, and a numbered result that stops being formalised must move to that file's "Not formalised"
-section with a reason.  Index conventions:
+section with a reason.  A result the paper *drops* in a revision keeps its code: rename
+number-encoded declarations descriptively, let docstrings say "an earlier version of the paper"
+rather than cite a number that no longer exists, and move the index entries to the file's
+"Formalised beyond the current version of the paper" block (aliases `extra_*`).  Renumbering
+collides with the dropped numbers, so mark the dropped references first and shift the rest in one
+simultaneous pass.  Index conventions:
 
 - the docstring reads `**Item N.M(k)** — \`KappaMonoid.decl\`, in \`Dir/File.lean\`: <what it says>`;
 - an alias that covers only part of an item says so (`generation clause only`, `λ = ℵ₀ only`, `the
@@ -294,7 +300,7 @@ the "Not formalised" section, and the "What is not formalised" list in `README.m
 Before writing a new construction, check whether the analogous one exists, and prefer the builder
 to a hand-rolled `BraidingData`: `IsBraided.of_partition`, `of_levels`, `of_nat_blocks` (a bijection
 `ℕ ≃ ι` plus two block-boundary sequences — this is Examples 3.3(1) and (2)) and `of_aggregation`
-(pairwise disjoint small sets over which one family sums to the other — this is Proposition 3.10's
+(pairwise disjoint small sets over which one family sums to the other — this is Proposition 3.9's
 two braidings). The `Fcard`/`RTilde` `SumData`s and the `TrivExt` extension are the other
 templates.
 

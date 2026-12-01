@@ -193,7 +193,7 @@ theorem lsumOf_pair {ι : Type u} {a b : ι} (hab : a ≠ b) (f : ι → X) :
 
 /-! ### Restriction to a smaller cardinal -/
 
-/-- Remark 2.19: a `λ'⁻`-monoid is a `λ⁻`-monoid for every regular `λ ≤ λ'`. -/
+/-- Remark 2.14: a `λ'⁻`-monoid is a `λ⁻`-monoid for every regular `λ ≤ λ'`. -/
 @[instance_reducible]
 noncomputable def ofLE {lam₁ lam₂ : Cardinal.{u}} {Y : Type v} [LMonoid lam₂ Y]
     (hlam : lam₁.IsRegular) (hle : lam₁ ≤ lam₂) : LMonoid lam₁ Y where
@@ -242,7 +242,7 @@ noncomputable def pi (lam : Cardinal.{u}) {B : Type w} (Y : B → Type v)
 
 /-! ### Cardinal scalar multiplication (Definition 2.6, Lemma 2.7)
 
-The paper states Definition 2.6 and Lemma 2.7 for `κ`-monoids, and remarks at the end of §2.4
+The paper states Definition 2.6 and Lemma 2.7 for `κ`-monoids, and remarks at the end of §2.3
 that the analogues hold for `λ⁻`-monoids with all cardinals taken `< λ`.  They are proved here
 in that generality; `KMonoid.cmul` and its lemmas are the special case `λ = κ⁺`. -/
 

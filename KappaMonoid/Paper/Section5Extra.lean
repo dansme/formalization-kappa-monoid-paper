@@ -5,9 +5,9 @@
 * the counterexample `ℕ₀² ∪ {∞}` of Corollary 5.5(2), (3) as an instance of the standing
   assumptions (`cexSetting5`), so that "the converse is not true" is refuted *within* the setting
   of §5;
-* the remark before Corollary 5.5 (`kappa_monoids.tex:2237–2240`);
+* the remark before Corollary 5.5 (`kappa_monoids.tex:1988–1989`);
 * Lemma 5.2(3) and 5.2(4) for `i = 2`, `j = 1`, written out;
-* the §5 preamble on cyclic `ℵ₀`-monoids (`kappa_monoids.tex:1989–1992`).
+* the §5 preamble on cyclic `ℵ₀`-monoids (`kappa_monoids.tex:1772–1773`).
 -/
 import KappaMonoid.Paper.Section5
 import KappaMonoid.TwoGen.ExtraRealization
@@ -26,12 +26,12 @@ variable {H : Type u} [KMonoid (ℵ₀ : Cardinal.{u}) H]
 
 /-! ## The §5 preamble: cyclic `ℵ₀`-monoids -/
 
-/-- **The §5 preamble** (`kappa_monoids.tex:1989–1991`): a cyclic `ℵ₀`-monoid `⟨x⟩` is
+/-- **The §5 preamble** (`kappa_monoids.tex:1772`): a cyclic `ℵ₀`-monoid `⟨x⟩` is
 `V^{ℵ₀}(R)` for a nonzero hereditary ring iff `ℵ₀x ≠ nx` for all `n ∈ ℕ₀` —
 `TwoGen.cyclic_realizable_iff`.  The paper calls it easily seen and gives no proof. -/
 alias preamble_cyclic_realizable := TwoGen.cyclic_realizable_iff
 
-/-- **The §5 preamble**, second sentence (`kappa_monoids.tex:1992`): equivalently the monoid is
+/-- **The §5 preamble**, second sentence (`kappa_monoids.tex:1773`): equivalently the monoid is
 `C ∪ {∞}` for a nonzero cyclic monoid `C` — `TwoGen.ne_nsmul_iff_exists_withTop`.  `C` is taken
 reduced, which the trivial extension `C ∪ {∞}` requires and which the paper leaves implicit. -/
 alias preamble_cyclic_withTop := TwoGen.ne_nsmul_iff_exists_withTop
@@ -42,7 +42,7 @@ alias preamble_cyclic_realizable_withTop := TwoGen.cyclic_realizable_iff_withTop
 
 /-! ## The remark before Corollary 5.5 -/
 
-/-- **The remark before Corollary 5.5** (`kappa_monoids.tex:2237–2240`): if `H ≅ V^κ(R)` for a
+/-- **The remark before Corollary 5.5** (`kappa_monoids.tex:1988–1989`): if `H ≅ V^κ(R)` for a
 ring whose projective modules are direct sums of finitely generated ones, then `H ≅ V^κ(S)` for a
 hereditary `k`-algebra `S`, for any field `k`.  For an arbitrary `κ`-monoid `H`; it rests on
 Bergman–Dicks realisation. -/

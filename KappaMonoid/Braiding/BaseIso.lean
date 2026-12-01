@@ -11,7 +11,7 @@ Everything is universe-polymorphic in both bases and both extensions, because th
 compare a module-theoretic extension in `Type u` with a concrete one in `Type 0` (`ℕ₀ ∪ {∞}`,
 `ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`) or in `Type (u+1)` (`H + ℵ₀H ⊆ F_{ℵ₀}^n`).
 -/
-import KappaMonoid.Braiding.Prop310
+import KappaMonoid.Braiding.Prop39
 
 universe u v w z t
 
@@ -54,7 +54,7 @@ theorem IsUniversalKExtension.exists_kIso_of_base_iso {X₁ : Type v} {X₂ : Ty
 
 /-- **Isomorphic bases have isomorphic braided extensions**: two `κ`-monoids `λ⁻`-braided over
 isomorphic `λ⁻`-monoids are `κ`-isomorphic, compatibly with the structure maps.  A braiding makes
-an extension universal at every test universe (Theorem 3.12(2)), so this is
+an extension universal at every test universe (Theorem 3.11(2)), so this is
 `IsUniversalKExtension.exists_kIso_of_base_iso`. -/
 theorem IsBraidedOver.exists_kIso_of_base_iso {X₁ : Type v} {X₂ : Type z} {H₁ : Type w}
     {H₂ : Type t} [LMonoid lam X₁] [LMonoid lam X₂] [KMonoid κ H₁] [KMonoid κ H₂]

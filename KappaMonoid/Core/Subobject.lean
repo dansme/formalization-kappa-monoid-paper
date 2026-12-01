@@ -243,7 +243,7 @@ theorem IsKHom.restrict_isLMonoidHom {K : Type v} [KMonoid κ K] {lam : Cardinal
   rw [hS.coe_lsumOf hlam h x, he.map_sumOf (h := CardLE.mk' (le_of_lt_of_le_succ hlk h)) (fun i => (x i : H))]
   rfl
 
-/-- A `κ`-monoid is a `λ⁻`-monoid for every regular `λ ≤ κ⁺` (Remark 2.19). -/
+/-- A `κ`-monoid is a `λ⁻`-monoid for every regular `λ ≤ κ⁺` (Remark 2.14). -/
 @[instance_reducible]
 noncomputable def toLMonoidOfLE (H : Type v) [KMonoid κ H] {lam : Cardinal.{u}}
     (hlam : lam.IsRegular) (hlk : lam ≤ Order.succ κ) : LMonoid lam H :=

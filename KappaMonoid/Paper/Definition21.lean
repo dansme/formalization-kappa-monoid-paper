@@ -21,8 +21,9 @@ type is its unique entry" rather than as a statement about the distinguished ele
 the commutative monoid structure is carried along rather than reconstructed.  The paper's
 definition is `BareKMonoid`; the two round trips below show that nothing is lost or added. -/
 
-/-- **Remark 2.2(1)**: commutativity is automatic.  In terms of the paper's own data, a two-term
-`Σ` does not depend on the order of its terms, although neither (A1) nor (A2) says so.
+/-- **After Lemma 2.5**, second bullet: commutativity is automatic.  In terms of the paper's own
+data, a two-term `Σ` does not depend on the order of its terms, although neither (A1) nor (A2) says
+so.
 
 Paper proof: (A3) of Lemma 2.5 (`BareKMonoid.ksum_perm`), applied to the transposition of the two
 indices; here it is read off from the reconstructed `κ`-monoid, whose addition is the two-term

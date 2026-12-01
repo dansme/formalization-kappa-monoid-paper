@@ -103,7 +103,7 @@ theorem isBraidedOver_of_lib (ι : Type u) [LinearOrder ι] [WellFoundedLT ι] [
   obtain ⟨z, rfl⟩ := h.generates a
   exact ⟨_, fun i => Or.inl ⟨z i, rfl⟩, hc.sum _⟩
 
-/-- **Definition 3.11**: a library universal `κ`-extension via `f` is a challenge universal
+/-- **Definition 3.10**: a library universal `κ`-extension via `f` is a challenge universal
 `κ`-extension of `range f`. -/
 theorem isUniversalOver_of_lib {X : Type v} [KappaMonoid.LMonoid lam X] {f : X → H}
     (h : KappaMonoid.IsUniversalKExtension.{u, v, w, t} lam κ X H hlk f) :

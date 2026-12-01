@@ -13,7 +13,7 @@ namespace KappaMonoid
 
 /-! ## `κ`-monoids (Definition 2.1)
 
-A `κ`-monoid is a `λ⁻`-monoid for `λ = κ⁺` (Remark 2.19): the families that may be summed
+A `κ`-monoid is a `λ⁻`-monoid for `λ = κ⁺` (Remark 2.14): the families that may be summed
 are those indexed by a type of cardinality `< κ⁺`, i.e. of cardinality `≤ κ`. -/
 
 /-- A `κ`-monoid: a commutative monoid with a summation operation for families indexed by a

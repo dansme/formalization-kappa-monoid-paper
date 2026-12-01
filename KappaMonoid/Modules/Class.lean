@@ -55,7 +55,7 @@ attribute [instance] ModuleClass.addCommGroup ModuleClass.module
 
 Definition 2.4 asks only for closure under isomorphism and `κ`-indexed direct sums, which is all
 `V^κ(C)` needs in order to be a `κ`-monoid; that is what `ModuleClass` records.  Section 4 needs
-the class to be closed under direct summands as well, but §2.3's class of *free* modules is not —
+the class to be closed under direct summands as well, but the class of *free* modules is not —
 a direct summand of a free module is projective, not free.  Closure under summands is therefore a
 separate property rather than a field of `ModuleClass`.
 

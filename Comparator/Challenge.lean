@@ -45,7 +45,7 @@ class KMonoid (κ : outParam Cardinal.{u}) (H : Type v) extends Zero H where
   sum_sum : ∀ (x : Idx κ → Idx κ → H) (π : Idx κ × Idx κ ≃ Idx κ),
     sum (fun i => sum (x i)) = sum fun k => x (π.symm k).1 (π.symm k).2
 
-/-- **Definition 2.18.**  For a regular cardinal `λ`, a `λ⁻`-monoid is a set `X` with an element
+/-- **Definition 2.13.**  For a regular cardinal `λ`, a `λ⁻`-monoid is a set `X` with an element
 `0` and a map `Σ : X^(λ) → X` on the families `λ → X` of support `< λ`, such that
 * (B1) if `x i = 0` for all `i ≠ 0` (with `0` the least index), then `Σ x = x 0`;
 * (B2) if `x : λ × λ → X` has fewer than `λ` nonzero rows and fewer than `λ` nonzero columns and
@@ -159,7 +159,7 @@ def IsBraidedOver (lam : Cardinal.{u}) (X : Set H) : Prop :=
   IsLSubmonoid lam X ∧ Generates X ∧
     ∀ x y : ι → H, (∀ i, x i ∈ X) → (∀ i, y i ∈ X) → sumOf x = sumOf y → IsBraided lam X x y
 
-/-- **Definition 3.11**, for a `λ⁻`-submonoid `X ⊆ H` with its inclusion: `H` is a universal
+/-- **Definition 3.10**, for a `λ⁻`-submonoid `X ⊆ H` with its inclusion: `H` is a universal
 `κ`-extension of `X` if every `λ⁻`-homomorphism `φ : X → K` into a `κ`-monoid `K` extends to a
 unique `κ`-homomorphism `H → K`.  (`φ` is given as a map on `H` whose values off `X` are ignored.)
 `K` ranges over `Type t`. -/
@@ -169,10 +169,10 @@ def IsUniversalOver (lam : Cardinal.{u}) (X : Set H) : Prop :=
       (∀ (T : Type u) (x : T → H), #T < lam → (∀ i, x i ∈ X) → φ (sumOf x) = sumOf (φ ∘ x)) →
       ∃! ψ : H → K, IsHom ψ ∧ ∀ h ∈ X, ψ h = φ h
 
-/-- **Theorem 3.12.**  Let `λ ≤ κ⁺` and let `X` be a reduced `λ⁻`-monoid.  There is a `κ`-monoid
+/-- **Theorem 3.11.**  Let `λ ≤ κ⁺` and let `X` be a reduced `λ⁻`-monoid.  There is a `κ`-monoid
 `Ĥ ⊇ X` (via the injective `λ⁻`-homomorphism `f`) which is `λ⁻`-braided over `X`, and which is
 the universal `κ`-extension of `X`. -/
-theorem theorem_3_12 (hι : #ι = κ) {lam : Cardinal.{u}} (hlk : lam ≤ Order.succ κ) (X : Type v)
+theorem theorem_3_11 (hι : #ι = κ) {lam : Cardinal.{u}} (hlk : lam ≤ Order.succ κ) (X : Type v)
     [LMonoid lam X] (hred : ∀ a b : X, a + b = 0 → a = 0 ∧ b = 0) :
     ∃ (Hh : Type (max u v)) (_ : KMonoid κ Hh) (f : X → Hh), Injective f ∧ LMonoid.IsHom f ∧
       IsBraidedOver ι lam (range f) ∧ IsUniversalOver.{u, max u v, t} lam (range f) :=

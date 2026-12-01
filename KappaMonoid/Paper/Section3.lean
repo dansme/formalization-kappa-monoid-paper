@@ -153,176 +153,188 @@ alias lemma_3_8_core_of_aligned := KappaMonoid.IsBraided.of_aligned
 /-- **Lemma 3.8, transitivity** — `KappaMonoid.IsBraided.trans`, in `Braiding/TransUncountable.lean`. -/
 alias lemma_3_8_transitivity_trans := KappaMonoid.IsBraided.trans
 
-/-- **Remark 3.9** — `KappaMonoid.exists_common_coarsening`, in `Braiding/TransUncountable.lean`:
-for regular uncountable `λ`, two partitions into pieces of size `< λ` have a common coarsening that
-is again one, which is why transitivity is easy above `ℵ₀`. -/
-alias remark_3_9_exists_common_coarsening := KappaMonoid.exists_common_coarsening
-
-/-- **Remark 3.9**, the graph — `KappaMonoid.ccomp`: the connected components of the relation
-"lie in a common piece of either partition". -/
-alias remark_3_9_ccomp := KappaMonoid.ccomp
-
-/-- **Remark 3.9**, the cardinality bound — `KappaMonoid.mk_ccomp_lt`: regularity of the
-uncountable `λ` keeps the components of size `< λ`. -/
-alias remark_3_9_mk_ccomp_lt := KappaMonoid.mk_ccomp_lt
-
-/-- **Remark 3.9**, the conclusion — `KappaMonoid.IsBraided.trans_of_ne_aleph0`. -/
-alias remark_3_9_trans_of_ne_aleph0 := KappaMonoid.IsBraided.trans_of_ne_aleph0
-
-/-- **Remark 3.9**: the sets of the common coarsening *are* the connected components —
-`KappaMonoid.remark_3_9`, in `Braiding/Components.lean`, for regular uncountable `λ` as in the paper.
-The partition is indexed by `ι × ℕ`, so its sets are the nonempty pieces. -/
-alias remark_3_9_remark_3_9 := KappaMonoid.remark_3_9
-
-/-- **Remark 3.9**: `ccomp` is the connected component of the paper's graph —
-`KappaMonoid.mem_ccomp_iff_reflTransGen`. -/
-alias remark_3_9_mem_ccomp_iff_reflTransGen := KappaMonoid.mem_ccomp_iff_reflTransGen
-
-/-- **Remark 3.9**: the components form the finest common coarsening —
-`KappaMonoid.ccomp_subset_of_coarsening`. -/
-alias remark_3_9_ccomp_subset_of_coarsening := KappaMonoid.ccomp_subset_of_coarsening
+/-- **Lemma 3.8 (`λ > ℵ₀`)** — `KappaMonoid.IsBraided.trans_of_ne_aleph0`, in
+`Braiding/TransUncountable.lean`: transitivity above `ℵ₀`, by a common coarsening of the two
+middle partitions. -/
+alias lemma_3_8_trans_of_ne_aleph0 := KappaMonoid.IsBraided.trans_of_ne_aleph0
 
 /-- **Lemma 3.8** — `KappaMonoid.braidingSetoid`, in `Braiding/TransUncountable.lean`. -/
 
 alias lemma_3_8_braidingSetoid := KappaMonoid.braidingSetoid
 
-/-- **Proposition 3.10** — `KappaMonoid.extend_lhom`, in `Braiding/Prop310.lean`. -/
-alias proposition_3_10_extend_lhom := KappaMonoid.extend_lhom
+/-- **Proposition 3.9** — `KappaMonoid.extend_lhom`, in `Braiding/Prop39.lean`. -/
+alias proposition_3_9_extend_lhom := KappaMonoid.extend_lhom
 
-/-- **Definition 3.11** — `KappaMonoid.IsUniversalKExtension`, in `Braiding/Prop310.lean`. -/
-alias definition_3_11_IsUniversalKExtension := KappaMonoid.IsUniversalKExtension
+/-- **Definition 3.10** — `KappaMonoid.IsUniversalKExtension`, in `Braiding/Prop39.lean`. -/
+alias definition_3_10_IsUniversalKExtension := KappaMonoid.IsUniversalKExtension
 
-/-- **Theorem 3.12 as an equivalence** — `KappaMonoid.isBraidedOver_of_isUniversalKExtension`, in `Braiding/UnivExt.lean`. -/
-alias theorem_3_12_as_an_equivalence_isBraidedOver_of_isUniversalKExtension := KappaMonoid.isBraidedOver_of_isUniversalKExtension
+/-- **Theorem 3.11 as an equivalence** — `KappaMonoid.isBraidedOver_of_isUniversalKExtension`, in
+`Braiding/UnivExt.lean`. -/
+alias theorem_3_11_as_an_equivalence_isBraidedOver_of_isUniversalKExtension := KappaMonoid.isBraidedOver_of_isUniversalKExtension
 
-/-- **Theorem 3.12** — `KappaMonoid.theorem_3_12`, in `Braiding/UnivExt.lean`. -/
-alias theorem_3_12_theorem_3_12 := KappaMonoid.theorem_3_12
+/-- **Theorem 3.11** — `KappaMonoid.theorem_3_11`, in `Braiding/UnivExt.lean`. -/
+alias theorem_3_11_theorem_3_11 := KappaMonoid.theorem_3_11
 
-/-- **Theorem 3.12** — `KappaMonoid.theorem_3_12_of_aleph0_lt`, in `Braiding/UnivExt.lean`. -/
-alias theorem_3_12_theorem_3_12_of_aleph0_lt := KappaMonoid.theorem_3_12_of_aleph0_lt
+/-- **Theorem 3.11** — `KappaMonoid.theorem_3_11_of_aleph0_lt`, in `Braiding/UnivExt.lean`. -/
+alias theorem_3_11_theorem_3_11_of_aleph0_lt := KappaMonoid.theorem_3_11_of_aleph0_lt
 
-/-- **Examples 3.13** — `KappaMonoid.RTilde.isUniversalKExtension_rtilde`, in `Examples/Reals.lean`. -/
-alias examples_3_13_isUniversalKExtension_rtilde := KappaMonoid.RTilde.isUniversalKExtension_rtilde
+/-- **Examples 3.12** — `KappaMonoid.RTilde.isUniversalKExtension_rtilde`, in
+`Examples/Reals.lean`. -/
+alias examples_3_12_isUniversalKExtension_rtilde := KappaMonoid.RTilde.isUniversalKExtension_rtilde
 
-/-- **Examples 3.13** — `KappaMonoid.isUniversalKExtension_withTop_nat`, in `Examples/NatBraiding.lean`. -/
-alias examples_3_13_isUniversalKExtension_withTop_nat := KappaMonoid.isUniversalKExtension_withTop_nat
+/-- **Examples 3.12** — `KappaMonoid.isUniversalKExtension_withTop_nat`, in
+`Examples/NatBraiding.lean`. -/
+alias examples_3_12_isUniversalKExtension_withTop_nat := KappaMonoid.isUniversalKExtension_withTop_nat
 
-/-- **Lemma 3.14(2)** — `KappaMonoid.isBraidedOver_of_isLSubmonoid`, in `Braiding/Saturated.lean`. -/
-alias lemma_3_14_2_isBraidedOver_of_isLSubmonoid := KappaMonoid.isBraidedOver_of_isLSubmonoid
+/-- **Lemma 3.13(2)** — `KappaMonoid.isBraidedOver_of_isLSubmonoid`, in
+`Braiding/Saturated.lean`. -/
+alias lemma_3_13_2_isBraidedOver_of_isLSubmonoid := KappaMonoid.isBraidedOver_of_isLSubmonoid
 
-/-- **Examples 3.13**, third entry: `ℚ̂≥0 ≅ ℚ≥0 ∪ ℝ̃>0 ∪ {∞}` —
+/-- **Examples 3.12**, third entry: `ℚ̂≥0 ≅ ℚ≥0 ∪ ℝ̃>0 ∪ {∞}` —
 `KappaMonoid.isUniversalKExtension_ratSet`, in `Examples/Reals.lean`.  Its extension is the
 `ℵ₀`-closure of `ℚ≥0` in `ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`; that this closure is `ℚ≥0 ∪ ℝ̃>0 ∪ {∞}` is
 `kclosure_ofReal_ratSet`, next.  The same declarations are Examples 3.3(3). -/
-alias examples_3_13_isUniversalKExtension_ratSet := KappaMonoid.isUniversalKExtension_ratSet
+alias examples_3_12_isUniversalKExtension_ratSet := KappaMonoid.isUniversalKExtension_ratSet
 
-/-- **Examples 3.13**, third entry, the carrier — `KappaMonoid.kclosure_ofReal_ratSet`, in
+/-- **Examples 3.12**, third entry, the carrier — `KappaMonoid.kclosure_ofReal_ratSet`, in
 `Examples/Reals.lean`: the `ℵ₀`-closure of `ℚ≥0` is `ℚ≥0 ∪ ℝ̃>0 ∪ {∞}`. -/
-alias examples_3_13_kclosure_ofReal_ratSet := KappaMonoid.kclosure_ofReal_ratSet
+alias examples_3_12_kclosure_ofReal_ratSet := KappaMonoid.kclosure_ofReal_ratSet
 
-/-- **Lemma 3.14(1)**
- — `KappaMonoid.lemma_3_14_free`, in `Braiding/Saturated.lean`. -/
-alias lemma_3_14_1_lemma_3_14_free := KappaMonoid.lemma_3_14_free
+/-- **Lemma 3.13(1)**
+ — `KappaMonoid.lemma_3_13_free`, in `Braiding/Saturated.lean`. -/
+alias lemma_3_13_1_lemma_3_13_free := KappaMonoid.lemma_3_13_free
 
-/-- **Lemma 3.14(2)** — `KappaMonoid.lemma_3_14_sub`, in `Braiding/Saturated.lean`. -/
-alias lemma_3_14_2_lemma_3_14_sub := KappaMonoid.lemma_3_14_sub
+/-- **Lemma 3.13(2)** — `KappaMonoid.lemma_3_13_sub`, in `Braiding/Saturated.lean`. -/
+alias lemma_3_13_2_lemma_3_13_sub := KappaMonoid.lemma_3_13_sub
 
-/-- **Lemma 3.14(2)** — `KappaMonoid.lemma_3_14_sub_of_subset`, in `Braiding/Saturated.lean`. -/
-alias lemma_3_14_2_lemma_3_14_sub_of_subset := KappaMonoid.lemma_3_14_sub_of_subset
+/-- **Lemma 3.13(2)** — `KappaMonoid.lemma_3_13_sub_of_subset`, in `Braiding/Saturated.lean`. -/
+alias lemma_3_13_2_lemma_3_13_sub_of_subset := KappaMonoid.lemma_3_13_sub_of_subset
 
-/-- **Proposition 3.15(1)** — `KappaMonoid.prop_3_15_one`, in `Examples/Diophantine.lean`. -/
-alias proposition_3_15_1_prop_3_15_one := KappaMonoid.prop_3_15_one
+/-- **Proposition 3.14(1)** — `KappaMonoid.prop_3_14_one`, in `Examples/Diophantine.lean`. -/
+alias proposition_3_14_1_prop_3_14_one := KappaMonoid.prop_3_14_one
 
-/-- **Proposition 3.15(2)** — `KappaMonoid.prop_3_15_two_of_ineqs_empty`, in
+/-- **Proposition 3.14(2)** — `KappaMonoid.prop_3_14_two_of_ineqs_empty`, in
 `Examples/Diophantine.lean`: for a system of equations and congruences, which is what the
 proposition is stated for. -/
-alias proposition_3_15_2_prop_3_15_two_of_ineqs_empty := KappaMonoid.prop_3_15_two_of_ineqs_empty
+alias proposition_3_14_2_prop_3_14_two_of_ineqs_empty := KappaMonoid.prop_3_14_two_of_ineqs_empty
 
-/-- **Proposition 3.15(2)**, generalised — `KappaMonoid.prop_3_15_two`, in
+/-- **Proposition 3.14(2)**, generalised — `KappaMonoid.prop_3_14_two`, in
 `Examples/Diophantine.lean`: the same conclusion for any system whose solution monoid is
 saturated in `ℕ₀^n`, which is what the proof actually needs. -/
-alias proposition_3_15_2_prop_3_15_two := KappaMonoid.prop_3_15_two
+alias proposition_3_14_2_prop_3_14_two := KappaMonoid.prop_3_14_two
 
-/-- **Before Proposition 3.15** (tex 1444): inequalities become equations with slack variables —
+/-- **Before Proposition 3.14** (tex 1295): inequalities become equations with slack variables —
 `KappaMonoid.LinSystem.withSlackEquiv`, in `Examples/DiophantineExtra.lean`, an isomorphism of the
 solution monoids in `ℕ₀^n` and `ℕ₀^{n+k}`; `LinSystem.exists_withSlack_iso` for finitely many
 inequalities. -/
-alias before_prop_3_15_withSlackEquiv := KappaMonoid.LinSystem.withSlackEquiv
+alias before_prop_3_14_withSlackEquiv := KappaMonoid.LinSystem.withSlackEquiv
 
-/-- **Before Proposition 3.15**: an equation is two inequalities —
+/-- **Before Proposition 3.14**: an equation is two inequalities —
 `KappaMonoid.LinSystem.solutions_eqsAsIneqs`, at every `κ`. -/
-alias before_prop_3_15_solutions_eqsAsIneqs := KappaMonoid.LinSystem.solutions_eqsAsIneqs
+alias before_prop_3_14_solutions_eqsAsIneqs := KappaMonoid.LinSystem.solutions_eqsAsIneqs
 
-/-- **Before Proposition 3.15** (tex 1448): a `κ`-submonoid of `F_κ^n` cut out by equations need not
+/-- **Before Proposition 3.14** (tex 1299): a `κ`-submonoid of `F_κ^n` cut out by equations need not
 be saturated — `KappaMonoid.not_isSaturated_diagSystem`. -/
-alias before_prop_3_15_not_isSaturated_diagSystem := KappaMonoid.not_isSaturated_diagSystem
+alias before_prop_3_14_not_isSaturated_diagSystem := KappaMonoid.not_isSaturated_diagSystem
 
-/-- **Example 3.16** — `KappaMonoid.example_3_16`, in `Examples/Diophantine.lean`.  It is stated for the
-set `H + ℵ₀H` (`alephExt`); that this set is the universal `ℵ₀`-extension `Ĥ` is
-`prop_3_15_two_of_ineqs_empty` applied to `diagSystem`. -/
-alias example_3_16_example_3_16 := KappaMonoid.example_3_16
+/-- **Example 3.15** — `KappaMonoid.example_3_15`, in `Examples/Diophantine.lean`.  It is stated for
+the set `H + ℵ₀H` (`alephExt`); that this set is the universal `ℵ₀`-extension `Ĥ` is
+`prop_3_14_two_of_ineqs_empty` applied to `diagSystem`. -/
+alias example_3_15_example_3_15 := KappaMonoid.example_3_15
 
-/-- **Example 3.16**: `Ĥ = {(n,n)} ∪ {(ℵ₀,ℵ₀)} ≅ F_ℵ₀` — `KappaMonoid.example_3_16_iso`, with the carrier
-`KappaMonoid.mem_alephExt_diagSystem_iff`, in `Examples/DiophantineExtra.lean`. -/
-alias example_3_16_iso := KappaMonoid.example_3_16_iso
+/-- **Example 3.15**: `Ĥ = {(n,n)} ∪ {(ℵ₀,ℵ₀)} ≅ F_ℵ₀` — `KappaMonoid.example_3_15_iso`, with the
+carrier `KappaMonoid.mem_alephExt_diagSystem_iff`, in `Examples/DiophantineExtra.lean`. -/
+alias example_3_15_iso := KappaMonoid.example_3_15_iso
 
-/-- **Example 3.16**: the solutions of `2x = x + y` in `F_ℵ₀²` are
+/-- **Example 3.15**: the solutions of `2x = x + y` in `F_ℵ₀²` are
 `{(n,n)} ∪ {(ℵ₀,n)} ∪ {(ℵ₀,ℵ₀)}` — `KappaMonoid.mem_doubleSystem_solutions_iff`. -/
-alias example_3_16_mem_doubleSystem_solutions_iff := KappaMonoid.mem_doubleSystem_solutions_iff
+alias example_3_15_mem_doubleSystem_solutions_iff := KappaMonoid.mem_doubleSystem_solutions_iff
 
-/-- **Example 3.17**, `H` is not saturated — `KappaMonoid.not_isSaturatedFin_ineqSystem`, in
+/-- **Example 3.16**, `H` is not saturated — `KappaMonoid.not_isSaturatedFin_ineqSystem`, in
 `Examples/Diophantine.lean`. -/
-alias example_3_17_not_saturated := KappaMonoid.not_isSaturatedFin_ineqSystem
+alias example_3_16_not_saturated := KappaMonoid.not_isSaturatedFin_ineqSystem
 
-/-- **Example 3.17**, `H + ℵ₀H` is not braided over `H` —
+/-- **Example 3.16**, `H + ℵ₀H` is not braided over `H` —
 `KappaMonoid.not_isBraidedOver_ineqSystem`, in `Examples/Diophantine.lean`.  The witnesses are the
 constant families `(1,1)` and `(1,2)`, not the paper's pair `(0,1),(1,1),…` and `(1,1),…`. -/
-alias example_3_17_not_braided := KappaMonoid.not_isBraidedOver_ineqSystem
+alias example_3_16_not_braided := KappaMonoid.not_isBraidedOver_ineqSystem
 
-/-- **Example 3.17**: for `H = {(a,b) ∈ ℕ₀² : a ≤ b}` the monoid `H + ℵ₀H` is *not* the universal
-`ℵ₀`-extension of `H` — `KappaMonoid.not_prop_3_15_two_ineqSystem`, in
-`Examples/Diophantine.lean`.  This is why Proposition 3.15(2) excludes inequalities. -/
-alias example_3_17_not_universal := KappaMonoid.not_prop_3_15_two_ineqSystem
+/-- **Example 3.16**: for `H = {(a,b) ∈ ℕ₀² : a ≤ b}` the monoid `H + ℵ₀H` is *not* the universal
+`ℵ₀`-extension of `H` — `KappaMonoid.not_prop_3_14_two_ineqSystem`, in
+`Examples/Diophantine.lean`.  This is why Proposition 3.14(2) excludes inequalities. -/
+alias example_3_16_not_universal := KappaMonoid.not_prop_3_14_two_ineqSystem
 
-/-- **Example 3.17**, the repair — `KappaMonoid.example_3_17_slack_iso`, in
+/-- **Example 3.16**, the repair — `KappaMonoid.example_3_16_slack_iso`, in
 `Examples/Diophantine.lean`: `H ≅ H' = {(a,b,c) ∈ ℕ₀³ : b = a + c}`, a system of equations, to
-which Proposition 3.15(2) does apply. -/
-alias example_3_17_slack_iso := KappaMonoid.example_3_17_slack_iso
+which Proposition 3.14(2) does apply. -/
+alias example_3_16_slack_iso := KappaMonoid.example_3_16_slack_iso
 
-/-- **Example 3.17**, the paper's own pair `(0,1),(1,1),…` and `(1,1),…`: equal sums `(ℵ₀,ℵ₀)`, not
-braided — `KappaMonoid.example_3_17_families`, in `Examples/DiophantineExtra.lean`.  The
+/-- **Example 3.16**, the paper's own pair `(0,1),(1,1),…` and `(1,1),…`: equal sums `(ℵ₀,ℵ₀)`, not
+braided — `KappaMonoid.example_3_16_families`, in `Examples/DiophantineExtra.lean`.  The
 exceptional index is an arbitrary `idx0 : Idx ℵ₀` rather than `0 ∈ ℕ`. -/
-alias example_3_17_families := KappaMonoid.example_3_17_families
+alias example_3_16_families := KappaMonoid.example_3_16_families
 
-/-- **Example 3.17**: `Ĥ = H' + ℵ₀H'`, pulled back along `H ≅ H'`, is the universal `ℵ₀`-extension
+/-- **Example 3.16**: `Ĥ = H' + ℵ₀H'`, pulled back along `H ≅ H'`, is the universal `ℵ₀`-extension
 of `H` — `KappaMonoid.isUniversalKExtension_slackSystem_alephExt` (and the braiding
 `isBraidedOver_slackSystem_alephExt`). -/
-alias example_3_17_isUniversalKExtension_slack :=
+alias example_3_16_isUniversalKExtension_slack :=
   KappaMonoid.isUniversalKExtension_slackSystem_alephExt
 
-/-- **Example 3.17**, the listings: `ℵ₀H` — `KappaMonoid.example_3_17_alephPart_ineq`. -/
-alias example_3_17_alephPart_ineq := KappaMonoid.example_3_17_alephPart_ineq
+/-- **Example 3.16**, the listings: `H + ℵ₀H` — `KappaMonoid.example_3_16_alephExt_ineq`. -/
+alias example_3_16_alephExt_ineq := KappaMonoid.example_3_16_alephExt_ineq
 
-/-- **Example 3.17**, the listings: `H + ℵ₀H` — `KappaMonoid.example_3_17_alephExt_ineq`. -/
-alias example_3_17_alephExt_ineq := KappaMonoid.example_3_17_alephExt_ineq
+/-- **Example 3.16**, the listings: `Ĥ' = H' + ℵ₀H'` — `KappaMonoid.example_3_16_alephExt_slack`. -/
+alias example_3_16_alephExt_slack := KappaMonoid.example_3_16_alephExt_slack
 
-/-- **Example 3.17**, the listings: `ℵ₀H'` — `KappaMonoid.example_3_17_alephPart_slack`. -/
-alias example_3_17_alephPart_slack := KappaMonoid.example_3_17_alephPart_slack
 
-/-- **Example 3.17**, the listings: `Ĥ' = H' + ℵ₀H'` — `KappaMonoid.example_3_17_alephExt_slack`. -/
-alias example_3_17_alephExt_slack := KappaMonoid.example_3_17_alephExt_slack
+/-! ## Formalised beyond the current version of the paper
 
-/-- **Example 3.17**, closing sentence: the slack forms of the paper's pair sum to `(ℵ₀,ℵ₀,1)` and
-`(ℵ₀,ℵ₀,0)`, so `Ĥ` tells them apart — `KappaMonoid.example_3_17_slack_sums`. -/
-alias example_3_17_slack_sums := KappaMonoid.example_3_17_slack_sums
+An earlier version of the paper had a remark after Lemma 3.8 explaining why transitivity is easy for
+uncountable `λ` (the two middle partitions have a common coarsening into small pieces, the connected
+components of a graph), and listed `ℵ₀H` and `ℵ₀H'` in Example 3.16 together with the sums of its
+two families in `Ĥ'`.  The current version omits these; the formalisation keeps them. -/
 
+/-- For regular uncountable `λ`, two partitions into pieces of size `< λ` have a common coarsening
+that is again one — `KappaMonoid.exists_common_coarsening`, in `Braiding/TransUncountable.lean`. -/
+alias extra_exists_common_coarsening := KappaMonoid.exists_common_coarsening
+
+/-- The graph — `KappaMonoid.ccomp`: the connected components of the relation "lie in a common
+piece of either partition". -/
+alias extra_ccomp := KappaMonoid.ccomp
+
+/-- The cardinality bound — `KappaMonoid.mk_ccomp_lt`: regularity of the uncountable `λ` keeps the
+components of size `< λ`. -/
+alias extra_mk_ccomp_lt := KappaMonoid.mk_ccomp_lt
+
+/-- The sets of the common coarsening *are* the connected components —
+`KappaMonoid.exists_ccomp_common_coarsening`, in `Braiding/Components.lean`.  The partition is
+indexed by `ι × ℕ`, so its sets are the nonempty pieces. -/
+alias extra_exists_ccomp_common_coarsening := KappaMonoid.exists_ccomp_common_coarsening
+
+/-- `ccomp` is the connected component of the graph — `KappaMonoid.mem_ccomp_iff_reflTransGen`. -/
+alias extra_mem_ccomp_iff_reflTransGen := KappaMonoid.mem_ccomp_iff_reflTransGen
+
+/-- The components form the finest common coarsening — `KappaMonoid.ccomp_subset_of_coarsening`. -/
+alias extra_ccomp_subset_of_coarsening := KappaMonoid.ccomp_subset_of_coarsening
+
+/-- Example 3.16, `ℵ₀H = {(0,0), (0,ℵ₀), (ℵ₀,ℵ₀)}` — `KappaMonoid.alephPart_ineqSystem_eq`, in
+`Examples/DiophantineExtra.lean`. -/
+alias extra_alephPart_ineqSystem_eq := KappaMonoid.alephPart_ineqSystem_eq
+
+/-- Example 3.16, `ℵ₀H'` for the slack form — `KappaMonoid.alephPart_slackSystem_eq`. -/
+alias extra_alephPart_slackSystem_eq := KappaMonoid.alephPart_slackSystem_eq
+
+/-- Example 3.16, the sentence the current version comments out: the slack forms of the paper's
+pair sum to `(ℵ₀,ℵ₀,1)` and `(ℵ₀,ℵ₀,0)`, so `Ĥ` tells them apart —
+`KappaMonoid.slackSystem_families_sums`. -/
+alias extra_slackSystem_families_sums := KappaMonoid.slackSystem_families_sums
 
 
 /-! ## Not formalised, deliberately
 
-* **Remark 3.18**.  Saturated submonoids of `ℕ₀^n` are finitely generated reduced Krull monoids;
+* **Remark 3.17**.  Saturated submonoids of `ℕ₀^n` are finitely generated reduced Krull monoids;
   conversely every finitely generated reduced Krull monoid is a Diophantine monoid
-  (Chapman–Krause–Oeljeklaus, Theorem 3.1); so Proposition 3.15 determines the universal
+  (Chapman–Krause–Oeljeklaus, Theorem 3.1); so Proposition 3.14 determines the universal
   `κ`-extensions of finitely generated reduced Krull monoids; and a note on terminology.  Background
   and a citation, with an informal consequence; nothing later in the paper depends on it. -/
 

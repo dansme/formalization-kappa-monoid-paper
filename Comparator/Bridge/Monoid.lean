@@ -195,7 +195,7 @@ namespace LMonoid
 
 variable {lam : Cardinal.{u}} {X : Type v}
 
-/-- The data of Definition 2.18 behind a challenge `λ⁻`-monoid, as the library's `IdxSumData`. -/
+/-- The data of Definition 2.13 behind a challenge `λ⁻`-monoid, as the library's `IdxSumData`. -/
 noncomputable def toIdxSumData (C : LMonoid lam X) : @KappaMonoid.IdxSumData lam lam X C.toZero :=
   letI := C.toZero
   { isRegular := C.isRegular

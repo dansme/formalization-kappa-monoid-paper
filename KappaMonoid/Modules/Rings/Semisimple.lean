@@ -1,10 +1,11 @@
 /-
-Proposition 2.17 of
+**Semisimple rings**, a proposition of an earlier version of
 
   Zahra Nazemian and Daniel Smertnig,
-  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*:
+  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*
 
-semisimple rings realise exactly the finitely generated free `κ`-monoids `F_κ^n`.
+(the current version omits it): semisimple rings realise exactly the finitely generated free
+`κ`-monoids `F_κ^n`.
 
 Every module over a semisimple ring is a direct sum of simple modules
 (`IsSemisimpleModule.exists_linearEquiv_dfinsupp`, from Mathlib), and the multiplicity of each
@@ -432,15 +433,15 @@ theorem multMap_surjective (hκ : ℵ₀ ≤ κ) : Function.Surjective (multMap 
         right_inv := fun x => rfl }
   rw [Cardinal.mk_congr hequiv, mk_Idx]
 
-/-! ## Proposition 2.17(1) -/
+/-! ## Semisimple rings: `V^κ(R) ≅ F_κ^n` -/
 
-/-- **Proposition 2.17(1)**: if `R` is a semisimple ring with `n` isomorphism classes of simple
+/-- **Semisimple rings**: if `R` is a semisimple ring with `n` isomorphism classes of simple
 modules, then `V^κ(R) ≅ F_κ^n`.
 
 The isomorphism is the multiplicity map.  It is a homomorphism because multiplicities are
 additive, injective because they determine the module, and surjective because every multiplicity
 function is realised by a direct sum of simples, which is a summand of `R^{(κ)}`. -/
-theorem prop_2_17_one (hκ : ℵ₀ ≤ κ) :
+theorem semisimple_projClass_kIso (hκ : ℵ₀ ≤ κ) :
     letI := Fcard.instKMonoid hκ
     letI := KMonoid.pi κ (fun _ : Fin n => Fcard κ) hκ
     KMonoid.IsKHom κ (multMap L hκ) ∧ Function.Bijective (multMap L hκ) :=
@@ -449,7 +450,7 @@ theorem prop_2_17_one (hκ : ℵ₀ ≤ κ) :
 end MultMap
 
 
-/-! ## Proposition 2.17(2): semisimple rings with a prescribed number of simple classes
+/-! ## Semisimple rings with a prescribed number of simple classes
 
 For a field `K`, the ring `Fin n → K` is semisimple and its simple modules are exactly the `n`
 coordinates: `K` with `(Fin n → K)` acting through the `i`-th projection. -/
@@ -591,20 +592,20 @@ theorem coord_complete (T : Type u) [AddCommGroup T] [Module (Fin n → K) T]
       exact ⟨piEquivDsum K n r, by simpa using hr⟩)
   exact ⟨i, ⟨e.symm⟩⟩
 
-/-- **Proposition 2.17(2)**: for every `n` there is a semisimple ring with exactly `n` isomorphism
-classes of simple modules, namely `Fin n → K` for any field `K`. -/
+/-- **Semisimple rings, realisation**: for every `n` there is a semisimple ring with exactly `n`
+isomorphism classes of simple modules, namely `Fin n → K` for any field `K`. -/
 noncomputable def simpleListPi : SimpleList (Fin n → K) n where
   S := fun i => Coord K n i
   simple := fun i => isSimpleModule_coord K n i
   distinct := fun i j h => coord_distinct K n i j h
   complete := fun T _ _ hT => coord_complete K n T hT
 
-/-- **Proposition 2.17(2)**: for every `n ≥ 0` there is a semisimple ring `R` with
+/-- **Semisimple rings, realisation**: for every `n ≥ 0` there is a semisimple ring `R` with
 `V^κ(R) ≅ F_κ^n`.
 
 Take `R = Fin n → k` for any field `k`: it is semisimple, and `simpleListPi` exhibits its `n`
-isomorphism classes of simple modules, so Proposition 2.17(1) applies. -/
-theorem prop_2_17_two (κ : Cardinal.{u}) (hκ : ℵ₀ ≤ κ) (n : ℕ) :
+isomorphism classes of simple modules, so `semisimple_projClass_kIso` applies. -/
+theorem exists_semisimple_projClass_kIso (κ : Cardinal.{u}) (hκ : ℵ₀ ≤ κ) (n : ℕ) :
     ∃ (R : Type u) (_ : Ring R) (_ : IsSemisimpleRing R),
       letI := Fcard.instKMonoid hκ
       letI := KMonoid.pi κ (fun _ : Fin n => Fcard κ) hκ
@@ -612,7 +613,7 @@ theorem prop_2_17_two (κ : Cardinal.{u}) (hκ : ℵ₀ ≤ κ) (n : ℕ) :
         KMonoid.IsKHom κ f ∧ Function.Bijective f :=
   ⟨Fin n → ULift.{u} ℚ, inferInstance, inferInstance,
     multMap (simpleListPi (ULift.{u} ℚ) n) hκ,
-    prop_2_17_one (simpleListPi (ULift.{u} ℚ) n) hκ⟩
+    semisimple_projClass_kIso (simpleListPi (ULift.{u} ℚ) n) hκ⟩
 
 end Exists
 

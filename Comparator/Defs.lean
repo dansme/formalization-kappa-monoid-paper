@@ -47,7 +47,7 @@ class KMonoid (κ : outParam Cardinal.{u}) (H : Type v) extends Zero H where
   sum_sum : ∀ (x : Idx κ → Idx κ → H) (π : Idx κ × Idx κ ≃ Idx κ),
     sum (fun i => sum (x i)) = sum fun k => x (π.symm k).1 (π.symm k).2
 
-/-- **Definition 2.18.**  For a regular cardinal `λ`, a `λ⁻`-monoid is a set `X` with an element
+/-- **Definition 2.13.**  For a regular cardinal `λ`, a `λ⁻`-monoid is a set `X` with an element
 `0` and a map `Σ : X^(λ) → X` on the families `λ → X` of support `< λ`, such that
 * (B1) if `x i = 0` for all `i ≠ 0` (with `0` the least index), then `Σ x = x 0`;
 * (B2) if `x : λ × λ → X` has fewer than `λ` nonzero rows and fewer than `λ` nonzero columns and
@@ -161,7 +161,7 @@ def IsBraidedOver (lam : Cardinal.{u}) (X : Set H) : Prop :=
   IsLSubmonoid lam X ∧ Generates X ∧
     ∀ x y : ι → H, (∀ i, x i ∈ X) → (∀ i, y i ∈ X) → sumOf x = sumOf y → IsBraided lam X x y
 
-/-- **Definition 3.11**, for a `λ⁻`-submonoid `X ⊆ H` with its inclusion: `H` is a universal
+/-- **Definition 3.10**, for a `λ⁻`-submonoid `X ⊆ H` with its inclusion: `H` is a universal
 `κ`-extension of `X` if every `λ⁻`-homomorphism `φ : X → K` into a `κ`-monoid `K` extends to a
 unique `κ`-homomorphism `H → K`.  (`φ` is given as a map on `H` whose values off `X` are ignored.)
 `K` ranges over `Type t`. -/

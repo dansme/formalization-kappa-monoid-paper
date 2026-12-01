@@ -1,5 +1,5 @@
 /-
-`SumData` — summation alone, with no `0` and no `+` — the classes `LMonoid` (Definition 2.18)
+`SumData` — summation alone, with no `0` and no `+` — the classes `LMonoid` (Definition 2.13)
 and the additive structure it induces (the bullets after **Lemma 2.5**), and conicality.
 -/
 import KappaMonoid.Core.Index
@@ -12,7 +12,7 @@ namespace KappaMonoid
 
 /-! ## Bare summation data
 
-`SumData lam X` is the data of Definition 2.18 and nothing else: a summation operation and its
+`SumData lam X` is the data of Definition 2.13 and nothing else: a summation operation and its
 three axioms.  A `λ⁻`-monoid *is* such data (`LMonoid` extends `SumData`), together with the
 addition it induces.  `LMonoid.ofSumData` reconstructs that addition (Lemma 2.5), so no generality
 is lost by letting `LMonoid` also extend `AddCommMonoid`.
@@ -134,9 +134,9 @@ noncomputable def addCommMonoid : AddCommMonoid X :=
 
 end SumData
 
-/-! ## `λ⁻`-monoids (Definition 2.18) and `κ`-monoids (Definition 2.1) -/
+/-! ## `λ⁻`-monoids (Definition 2.13) and `κ`-monoids (Definition 2.1) -/
 
-/-- A `λ⁻`-monoid for a regular cardinal `λ` (Definition 2.18): summation data (`SumData`) on a
+/-- A `λ⁻`-monoid for a regular cardinal `λ` (Definition 2.13): summation data (`SumData`) on a
 commutative monoid whose `+` is the two-point sum.
 
 For `λ = κ⁺` this is Definition 2.1 of a `κ`-monoid, see `KMonoid`; for `λ = ℵ₀` it is just a

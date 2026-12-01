@@ -21,14 +21,14 @@ open KMonoid
 variable {κ : Cardinal.{u}} {H : Type v} [KMonoid κ H]
 variable {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] [NoMaxOrder ι] [SuccOrder ι]
 
-/-- **Theorem 3.12.**  Let `λ ≤ κ⁺` and let `X` be a reduced `λ⁻`-monoid.  There is a `κ`-monoid
+/-- **Theorem 3.11.**  Let `λ ≤ κ⁺` and let `X` be a reduced `λ⁻`-monoid.  There is a `κ`-monoid
 `Ĥ ⊇ X` (via the injective `λ⁻`-homomorphism `f`) which is `λ⁻`-braided over `X`, and which is
 the universal `κ`-extension of `X`. -/
-theorem theorem_3_12 (hι : #ι = κ) {lam : Cardinal.{u}} (hlk : lam ≤ Order.succ κ) (X : Type v)
+theorem theorem_3_11 (hι : #ι = κ) {lam : Cardinal.{u}} (hlk : lam ≤ Order.succ κ) (X : Type v)
     [LMonoid lam X] (hred : ∀ a b : X, a + b = 0 → a = 0 ∧ b = 0) :
     ∃ (Hh : Type (max u v)) (_ : KMonoid κ Hh) (f : X → Hh), Injective f ∧ LMonoid.IsHom f ∧
       IsBraidedOver ι lam (range f) ∧ IsUniversalOver.{u, max u v, t} lam (range f) :=
-  theorem_3_12_bridge.{u, v, t} hι hlk X _ hred
+  theorem_3_11_bridge.{u, v, t} hι hlk X _ hred
 
 section Modules
 

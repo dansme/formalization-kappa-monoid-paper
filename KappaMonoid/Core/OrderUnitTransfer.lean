@@ -1,10 +1,11 @@
 /-
-Example 2.13 of
+Transferring order-units, the monoid-theoretic half of two claims of
 
   Zahra Nazemian and Daniel Smertnig,
-  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*,
+  *A monoid-theoretical approach to infinite direct-sum decompositions of modules*:
 
-its monoid-theoretic half.
+the remark before Definition 2.11 that every progenerator gives an order-unit, and an example of an
+earlier version of the paper on faithful order-units and the size filtration.
 
 * An order-unit is not unique: a faithful order-unit `u` may be traded for any `v` that dominates
   it and is dominated by it up to finite multiples, `u ≼ n v` and `v ≼ m u`.  This is what makes
@@ -72,10 +73,10 @@ theorem cmul_le_cmul_of_le_nsmul {a b : H} {n : ℕ} (h : a ≼ n • b) {γ : C
     (cmul_le_cmul_mul_of_le_nsmul (le_succ_nsmul_of_le_nsmul h) hγ (hmul.le.trans hγ))
     (AddLe.of_eq (cmul_congr hmul _ hγ b))
 
-/-! ## Example 2.13: transferring a (faithful) order-unit -/
+/-! ## Transferring a (faithful) order-unit -/
 
-/-- **Example 2.13**, monoid half (order-units): if `u` is an order-unit and `u ≼ n v` for some
-`n ∈ ℕ₀`, then `v` is an order-unit.
+/-- **Before Definition 2.11**, monoid half of "every progenerator gives an order-unit": if `u` is
+an order-unit and `u ≼ n v` for some `n ∈ ℕ₀`, then `v` is an order-unit.
 
 Paper proof (left implicit in the paper): `x ≼ κ u ≼ κ (n v) = (κ n) v ≼ κ v`. -/
 theorem IsOrderUnit.of_le_nsmul {u v : H} (hu : IsOrderUnit (κ := κ) u) {n : ℕ}
@@ -83,13 +84,13 @@ theorem IsOrderUnit.of_le_nsmul {u v : H} (hu : IsOrderUnit (κ := κ) u) {n : �
   AddLe.trans (hu x)
     (cmul_le_cmul_of_le_nsmul huv (aleph0_le (κ := κ) (H := H)) le_rfl)
 
-/-- **Example 2.13**, monoid half (faithful order-units): if `u` is a faithful order-unit and
-`u ≼ n v`, `v ≼ m u` for some `n, m ∈ ℕ₀`, then `v` is a faithful order-unit.
+/-- **Faithful order-units** (an earlier version of the paper), monoid half: if `u` is a faithful
+order-unit and `u ≼ n v`, `v ≼ m u` for some `n, m ∈ ℕ₀`, then `v` is a faithful order-unit.
 
 This is the monoid-theoretic reason why, in `V^κ(R)`, the class of every progenerator is a faithful
-order-unit (the paper states this without proof).
+order-unit (the earlier version stated this without proof).
 
-Paper proof (left implicit in the paper): if `β v ≼ α v` with `α < β ≤ κ` and `β` infinite, then
+Proof: if `β v ≼ α v` with `α < β ≤ κ` and `β` infinite, then
 `β u ≼ β v ≼ α v ≼ (α (m + 1)) u`, and `α (m + 1) < β` — it is finite if `α` is, and equal to `α`
 otherwise.  This contradicts the faithfulness of `u`. -/
 theorem IsFaithful.of_le_nsmul {u v : H} (hu : IsFaithful (κ := κ) u) {n m : ℕ}

@@ -1,5 +1,6 @@
 /-
-`κ`-monoids of modules: Definition 2.4, §4, and the ring-theoretic examples of §2.2-2.3.
+`κ`-monoids of modules: Definition 2.4, §4, and ring-theoretic examples (§2.2, and the free and
+semisimple realisations of an earlier version of the paper).
 
 Entry point of the module layer.  Everything here depends on `Core/` and `Braiding/`; the
 Bergman–Dicks realisation theorem (`Bergman/`) enters only through `Modules/Corollary47.lean` and

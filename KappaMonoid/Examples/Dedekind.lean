@@ -13,7 +13,7 @@ import KappaMonoid.ForMathlib.CardinalSum
 import KappaMonoid.ForMathlib.Finprod
 import KappaMonoid.Braiding.WellOrder
 import KappaMonoid.Braiding.UnivAux
-import KappaMonoid.Braiding.Prop310
+import KappaMonoid.Braiding.Prop39
 
 universe u v w t
 
@@ -657,7 +657,7 @@ theorem isBraidedOver_dedExt (hκ : ℵ₀ ≤ κ) :
 /-- **Examples 4.8(4)**: the universal `κ`-extension of `D` is
 `E_κ = {(α, g) ∈ F_κ × G : 1 ≤ α < ℵ₀ or g = 0}`, for every infinite `κ`.
 
-Paper proof: `E_κ` is braided over `D` (`isBraidedOver_dedExt`), so Theorem 3.12(2) identifies it
+Paper proof: `E_κ` is braided over `D` (`isBraidedOver_dedExt`), so Theorem 3.11(2) identifies it
 as `D̂`.  For a Dedekind domain `R` with `Pic R = G` the paper concludes
 `V^κ(R) = V(R)^ ≅ E_κ`; that step needs Steinitz's theorem (`V(R) ≅ D`) and the fact that
 projective modules over a hereditary ring are direct sums of finitely generated ones, and neither

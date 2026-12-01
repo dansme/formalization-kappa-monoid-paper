@@ -5,7 +5,7 @@ Section 2.1 of
   *A monoid-theoretical approach to infinite direct-sum decompositions of modules*.
 
 Proposition 2.9: the free `κ`-monoid `F_κ(B)` on a set `B`, together with the analogue for
-`λ⁻`-monoids asserted at the end of §2.4.  Both are the same construction inside the product
+`λ⁻`-monoids asserted at the end of §2.3.  Both are the same construction inside the product
 `F_{λ⁻}^B` of `KappaMonoid.LCard`, so everything is proved once at the `λ⁻` level and
 specialised by `λ = κ⁺`.
 

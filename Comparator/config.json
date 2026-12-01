@@ -2,7 +2,7 @@
     "challenge_module": "Comparator.Challenge",
     "solution_module": "Comparator.Solution",
     "theorem_names": [
-        "KappaChallenge.theorem_3_12",
+        "KappaChallenge.theorem_3_11",
         "KappaChallenge.theorem_4_3",
         "KappaChallenge.corollary_4_5_one",
         "KappaChallenge.corollary_4_5_two",

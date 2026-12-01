@@ -1,5 +1,5 @@
 /-
-**Remark 2.19**, second half: a compatible family of `λ`-monoid structures, one for every infinite
+**Remark 2.14**, second half: a compatible family of `λ`-monoid structures, one for every infinite
 `λ < κ`, assembles into a `κ⁻`-monoid structure; conversely every `κ⁻`-monoid restricts to such a
 family (the direction `LMonoid.ofLE`), and the two constructions are mutually inverse.
 -/
@@ -47,7 +47,7 @@ variable {κ : Cardinal.{u}} {H : Type v}
 
 /-! ### Compatible families -/
 
-/-- **Remark 2.19**: a family of `λ`-monoid structures on `H`, one for every infinite `λ < κ`, is
+/-- **Remark 2.14**: a family of `λ`-monoid structures on `H`, one for every infinite `λ < κ`, is
 *compatible* if a family indexed by at most `λ₁` elements has the same sum in the `λ₁`- and in the
 `λ₂`-structure whenever `λ₁ ≤ λ₂`.  This is "compatible in the natural way" of the paper. -/
 def IsCompatible (κ : Cardinal.{u}) {H : Type v}
@@ -133,7 +133,7 @@ theorem IsCompatible.add_eq_compatSum (hS : IsCompatible κ S) (hκ0 : ℵ₀ < 
 
 /-! ### The `κ⁻`-monoid of a compatible family -/
 
-/-- **Remark 2.19** (second half): a compatible family of `λ`-monoid structures on `H`, one for
+/-- **Remark 2.14** (second half): a compatible family of `λ`-monoid structures on `H`, one for
 every infinite cardinal `λ < κ`, defines a `κ⁻`-monoid structure on `H`.  The sum of a family
 indexed by `ι` with `#ι < κ` is its sum in the structure at `max #ι ℵ₀`; the addition is that of
 the structure at `ℵ₀` (all the additions agree, `IsCompatible.add_eq`).  Restricting back gives
@@ -162,7 +162,7 @@ noncomputable def ofCompatible (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ)
     sum_sigma := hS.compatSum_sigma hκ0
     add_eq_sum := hS.add_eq_compatSum hκ0 }
 
-/-- **Remark 2.19**: the sums of `ofCompatible` restrict to those of each member of the family. -/
+/-- **Remark 2.14**: the sums of `ofCompatible` restrict to those of each member of the family. -/
 theorem ofCompatible_lsumOf (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS : IsCompatible κ S)
     {lam : Cardinal.{u}} (h0 : ℵ₀ ≤ lam) (hl : lam < κ) {ι : Type u} (hι : #ι ≤ lam)
     (x : ι → H) :
@@ -171,7 +171,7 @@ theorem ofCompatible_lsumOf (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS : IsCo
   let := ofCompatible hκ hκ0 S hS
   exact hS.compatSum_eq hκ0 h0 hl hι (hι.trans_lt hl) x
 
-/-- **Remark 2.19**: the addition of `ofCompatible` is that of each member of the family. -/
+/-- **Remark 2.14**: the addition of `ofCompatible` is that of each member of the family. -/
 theorem ofCompatible_add (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS : IsCompatible κ S)
     {lam : Cardinal.{u}} (h0 : ℵ₀ ≤ lam) (hl : lam < κ) (a b : H) :
     (letI := ofCompatible hκ hκ0 S hS; a + b) = (letI := S lam h0 hl; a + b) :=
@@ -179,7 +179,7 @@ theorem ofCompatible_add (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS : IsCompa
 
 /-! ### Restriction, and the round trips -/
 
-/-- **Remark 2.19** (first half): a `κ⁻`-monoid is a `λ`-monoid for every infinite `λ < κ`, by
+/-- **Remark 2.14** (first half): a `κ⁻`-monoid is a `λ`-monoid for every infinite `λ < κ`, by
 restricting the summation (`LMonoid.ofLE` at `λ⁺ ≤ κ`). -/
 @[instance_reducible]
 noncomputable def kMonoidOfLT [LMonoid κ H] {lam : Cardinal.{u}} (h0 : ℵ₀ ≤ lam) (hl : lam < κ) :
@@ -187,12 +187,12 @@ noncomputable def kMonoidOfLT [LMonoid κ H] {lam : Cardinal.{u}} (h0 : ℵ₀ �
   { toLMonoid := LMonoid.ofLE (lam₂ := κ) (Cardinal.isRegular_succ h0) (Order.succ_le_of_lt hl)
     aleph0_le := h0 }
 
-/-- **Remark 2.19** (first half): the restrictions of a `κ⁻`-monoid are compatible. -/
+/-- **Remark 2.14** (first half): the restrictions of a `κ⁻`-monoid are compatible. -/
 theorem isCompatible_kMonoidOfLT [LMonoid κ H] :
     IsCompatible κ (fun _ h0 hl => kMonoidOfLT (H := H) h0 hl) :=
   fun _ _ _ _ _ _ _ _ _ _ => rfl
 
-/-- **Remark 2.19**: restricting the `κ⁻`-monoid of a compatible family to an infinite `λ < κ`
+/-- **Remark 2.14**: restricting the `κ⁻`-monoid of a compatible family to an infinite `λ < κ`
 gives back the `λ`-monoid structure of the family. -/
 theorem kMonoidOfLT_ofCompatible (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS : IsCompatible κ S)
     {lam : Cardinal.{u}} (h0 : ℵ₀ ≤ lam) (hl : lam < κ) :
@@ -204,7 +204,7 @@ theorem kMonoidOfLT_ofCompatible (hκ : κ.IsRegular) (hκ0 : ℵ₀ < κ) (hS :
   funext a b
   exact hS.add_eq le_rfl hκ0 h0 hl a b
 
-/-- **Remark 2.19**: every `κ⁻`-monoid (`κ > ℵ₀`) is the `κ⁻`-monoid of the compatible family of
+/-- **Remark 2.14**: every `κ⁻`-monoid (`κ > ℵ₀`) is the `κ⁻`-monoid of the compatible family of
 its restrictions. -/
 theorem ofCompatible_kMonoidOfLT [M : LMonoid κ H] (hκ0 : ℵ₀ < κ) :
     ofCompatible M.isRegular hκ0 (fun _ h0 hl => kMonoidOfLT (H := H) h0 hl)

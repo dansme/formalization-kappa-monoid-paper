@@ -10,7 +10,7 @@ it, and a closing section listing what the development deliberately does not for
 Nothing else in the development depends on this layer.
 -/
 import KappaMonoid.Paper.Definition21
-import KappaMonoid.Paper.Definition218
+import KappaMonoid.Paper.Definition213
 import KappaMonoid.Paper.Section2
 import KappaMonoid.Paper.Section3
 import KappaMonoid.Paper.Section4

@@ -13,8 +13,8 @@ thms = {m.group(2): m.group(1) for m in
         re.finditer(r"((?:/--(?:(?!-/).)*?-/\n)?theorem (\S+) .*?:=\n)  sorry\n", src, re.S)}
 
 PROOFS = {
-"theorem_3_12": """\
-  theorem_3_12_bridge.{u, v, t} hι hlk X _ hred""",
+"theorem_3_11": """\
+  theorem_3_11_bridge.{u, v, t} hι hlk X _ hred""",
 "theorem_4_3": """\
   theorem_4_3_bridge _ hι P hP hsummand hlam hlk X hsmall hX hXsummand""",
 "corollary_4_5_one": """\
@@ -78,7 +78,7 @@ open KMonoid
 variable {{κ : Cardinal.{{u}}}} {{H : Type v}} [KMonoid κ H]
 variable {{ι : Type u}} [LinearOrder ι] [WellFoundedLT ι] [NoMaxOrder ι] [SuccOrder ι]
 
-{thm("theorem_3_12")}
+{thm("theorem_3_11")}
 section Modules
 
 variable (R : Type u) [Ring R]

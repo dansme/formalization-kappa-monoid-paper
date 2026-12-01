@@ -137,13 +137,13 @@ alias corollary_4_5_2_corollary_4_5_two := KappaMonoid.corollary_4_5_two
 /-- **Corollary 4.5(3)** — `KappaMonoid.corollary_4_5_three`, in `Modules/Projective.lean`. -/
 alias corollary_4_5_3_corollary_4_5_three := KappaMonoid.corollary_4_5_three
 
-/-- **After Corollary 4.5** (tex 1743–1748): `V^{ℵ₀}(R)` determines `V^κ(R)` —
+/-- **After Corollary 4.7** (tex 1665), and the abstract: `V^{ℵ₀}(R)` determines `V^κ(R)` —
 `KappaMonoid.exists_kIso_of_aleph1Iso`, in `Modules/Transport.lean`. -/
-alias after_corollary_4_5_exists_kIso_of_aleph1Iso := KappaMonoid.exists_kIso_of_aleph1Iso
+alias after_corollary_4_7_exists_kIso_of_aleph1Iso := KappaMonoid.exists_kIso_of_aleph1Iso
 
-/-- **After Corollary 4.5**: under `EveryProjectiveIsSumOfFG`, `V(R)` determines `V^κ(R)` —
-`KappaMonoid.exists_kIso_of_fgIso`. -/
-alias after_corollary_4_5_exists_kIso_of_fgIso := KappaMonoid.exists_kIso_of_fgIso
+/-- **Examples 4.8(3)**, first sentence (tex 1705), and the introduction: under
+`EveryProjectiveIsSumOfFG`, `V(R)` determines `V^κ(R)` — `KappaMonoid.exists_kIso_of_fgIso`. -/
+alias examples_4_8_3_exists_kIso_of_fgIso := KappaMonoid.exists_kIso_of_fgIso
 
 /-- **Corollary 4.6(2)**, the hereditary case — `KappaMonoid.corollary_4_6_hereditary`: over a
 left hereditary ring (the paper's right hereditary, for left modules) `V^κ(R)` is the universal
@@ -209,17 +209,20 @@ alias example_4_8_4_instKMonoid := KappaMonoid.Dedekind.instKMonoid
 /-- **Examples 4.8(4)** — `KappaMonoid.Dedekind.isBraidedOver_dedExt`: `E_κ` is braided over `D`. -/
 alias example_4_8_4_isBraidedOver := KappaMonoid.Dedekind.isBraidedOver_dedExt
 
-/-- **Examples 4.8(3)**, `ℕ₀` — `KappaMonoid.examples_4_8_3_nat`, in `Paper/Examples48.lean`: for a ring
-whose projectives are sums of finitely generated ones, `V(R) ≅ ℕ₀` gives `V^{ℵ₀}(R) ≅ ℕ₀ ∪ {∞}`. -/
+/-- **Examples 4.8(3)**, first item, `ℕ₀` — `KappaMonoid.examples_4_8_3_nat`, in
+`Paper/Examples48.lean`: for a ring whose projectives are sums of finitely generated ones,
+`V(R) ≅ ℕ₀` gives `V^{ℵ₀}(R) ≅ ℕ₀ ∪ {∞}`. -/
 alias example_4_8_3_nat := KappaMonoid.examples_4_8_3_nat
 
-/-- **Examples 4.8(3)**, `ℝ≥0` — `KappaMonoid.examples_4_8_3_nnreal`: `V^{ℵ₀}(R) ≅ ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`. -/
+/-- **Examples 4.8(3)**, first item, `ℝ≥0` — `KappaMonoid.examples_4_8_3_nnreal`:
+`V^{ℵ₀}(R) ≅ ℝ≥0 ∪ ℝ̃>0 ∪ {∞}`. -/
 alias example_4_8_3_nnreal := KappaMonoid.examples_4_8_3_nnreal
 
-/-- **Examples 4.8(3)**, `ℚ≥0` — `KappaMonoid.examples_4_8_3_rat`: `V^{ℵ₀}(R) ≅ ℚ≥0 ∪ ℝ̃>0 ∪ {∞}`. -/
+/-- **Examples 4.8(3)**, first item, `ℚ≥0` — `KappaMonoid.examples_4_8_3_rat`:
+`V^{ℵ₀}(R) ≅ ℚ≥0 ∪ ℝ̃>0 ∪ {∞}`. -/
 alias example_4_8_3_rat := KappaMonoid.examples_4_8_3_rat
 
-/-- **Examples 4.8(3)**, Diophantine monoids (equations and congruences) —
+/-- **Examples 4.8(3)**, second item, Diophantine monoids (equations and congruences) —
 `KappaMonoid.examples_4_8_3_diophantine`: `V^{ℵ₀}(R) ≅ H + ℵ₀H`. -/
 alias example_4_8_3_diophantine := KappaMonoid.examples_4_8_3_diophantine
 
@@ -249,9 +252,9 @@ alias example_4_8_4_isUniversalKExtension := KappaMonoid.Dedekind.isUniversalKEx
   `D̂ = E_κ`, for every infinite `κ`; only Steinitz's theorem `V(R) ≅ D` is quoted.  Items (5)–(7)
   rest on classical descriptions of `V(R)` or `V^*(R)` quoted from the literature and not in
   Mathlib — Bass, Herbera–Příhoda, Levy–Robson; for (5) Bass's theorem gives the description
-  directly, and for (6) the `κ`-monoid step is Proposition 3.15(1), with 3.15(2) recovering
+  directly, and for (6) the `κ`-monoid step is Proposition 3.14(1), with 3.14(2) recovering
   Herbera–Příhoda's description of `V^{ℵ₀}(R)`.
-* **The remark after Corollary 4.7** (tex 1840) that without the sum-of-finitely-generated
+* **The remark after Corollary 4.7** (tex 1664) that without the sum-of-finitely-generated
   hypothesis `V(R)` does not in general determine `V^{ℵ₀}(R)` is stated in the paper without proof
   or example, and is not formalised.  See also `README.md`, "What is not formalised". -/
 

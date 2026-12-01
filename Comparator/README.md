@@ -16,7 +16,7 @@ solution's environment, that the solution proves exactly those statements, and t
 use only `propext`, `Quot.sound` and `Classical.choice`.  So `Challenge.lean` and `config.json` are
 all a reader has to check, besides Mathlib.
 
-Covered: Theorem 3.12, Theorem 4.3, Corollary 4.5 and Theorem 5.3.  The rest of the paper is formalised in
+Covered: Theorem 3.11, Theorem 4.3, Corollary 4.5 and Theorem 5.3.  The rest of the paper is formalised in
 `KappaMonoid/` and indexed in `KappaMonoid/Paper/`.
 
 ## Regenerating
